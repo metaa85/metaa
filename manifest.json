@@ -1,7 +1,7 @@
 {
   "name": "META'A — Gestion Commerciale",
   "short_name": "META'A",
-  "description": "Application de gestion commerciale, caisse, factures, stock, inventaire, ventes, dettes et bilan pour META'A.",
+  "description": "Application de gestion commerciale META'A : Caisse, Factures multi-produits, Stock, Inventaire, Ventes, Dettes, Bilan et Super-Admin.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
