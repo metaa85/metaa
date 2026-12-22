@@ -163,8 +163,9 @@
       background: var(--blue-soft); border: 1px solid #93c5fd; border-left: 4px solid var(--blue-line);
       padding: 12px; border-radius: 10px;
     }
-    .kpi-box span { font-size: 12px; color: var(--muted); font-weight: 700; }
+    .kpi-box span { font-size: 12px; color: var(--muted); font-weight: 700; display: block; }
     .kpi-box strong { display: block; font-size: 20px; color: var(--emerald-dark); margin-top: 4px; }
+    .kpi-box.kpi-gold { background: #fffbeb; border-color: #fcd34d; border-left-color: var(--gold); }
 
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th {
@@ -174,6 +175,13 @@
     td { padding: 9px 10px; border-bottom: 1px solid #e2e8f0; }
     tr:nth-child(even) td { background: #f8fbff; }
     tr:hover td { background: #eff6ff; }
+    tfoot td {
+      background: #e0f2fe !important;
+      font-weight: 800;
+      color: var(--emerald-dark);
+      border-top: 2px solid var(--blue-line);
+      border-bottom: 2px solid var(--blue-line);
+    }
     .table-wrap { overflow-x: auto; }
 
     .total-banner {
@@ -394,6 +402,23 @@
             <h3>📦 Gestion du Stock & Tarifs (FCFA)</h3>
             <button class="btn btn-outline btn-sm no-print" onclick="window.print()">🖨️ PDF Stock</button>
           </div>
+
+          <!-- INDICATEURS VALEUR DU STOCK / CHIFFRE D'AFFAIRES POTENTIEL -->
+          <div class="grid-3" style="margin-bottom:16px;">
+            <div class="kpi-box kpi-gold">
+              <span>💰 CHIFFRE D'AFFAIRES ESTIMÉ EN STOCK (VALEUR TOTALE)</span>
+              <strong id="stock-total-ca-kpi">0 FCFA</strong>
+            </div>
+            <div class="kpi-box">
+              <span>📦 TOTAL UNITÉS DISPONIBLES</span>
+              <strong id="stock-total-units-kpi">0 articles</strong>
+            </div>
+            <div class="kpi-box">
+              <span>🏷️ RÉFÉRENCES PRODUITS</span>
+              <strong id="stock-total-refs-kpi">0 produits</strong>
+            </div>
+          </div>
+
           <div class="grid-3 no-print">
             <div class="form-group">
               <label>Nom du produit</label>
@@ -418,11 +443,19 @@
                   <th>Produit</th>
                   <th>Prix Vente</th>
                   <th>Stock Disponible</th>
-                  <th>Valeur Stock</th>
+                  <th>Valeur Stock / CA Potentiel</th>
                   <th class="no-print">Action</th>
                 </tr>
               </thead>
               <tbody id="stock-table-body"></tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="2">TOTAL GÉNÉRAL EN STOCK (CHIFFRE D'AFFAIRES ESTIMÉ)</td>
+                  <td id="stock-footer-qty">0</td>
+                  <td id="stock-footer-ca">0 FCFA</td>
+                  <td class="no-print"></td>
+                </tr>
+              </tfoot>
             </table>
           </div>
         </div>
@@ -517,7 +550,7 @@
           </div>
           <div class="grid-3">
             <div class="kpi-box">
-              <span>CHIFFRE D'AFFAIRES TOTAL</span>
+              <span>CHIFFRE D'AFFAIRES RÉALISÉ</span>
               <strong id="bilan-ca">0 FCFA</strong>
             </div>
             <div class="kpi-box">
@@ -687,7 +720,6 @@
       const role = document.getElementById('login-role').value;
       const pwd = document.getElementById('login-pwd').value.trim();
 
-      // Vérification Super-Admin MEGNEXAVIER
       if (role === 'superadmin' || rawId.toUpperCase() === 'MEGNEXAVIER') {
         if (rawId.toUpperCase() !== 'MEGNEXAVIER') {
           return showAuthAlert("Identifiant Super-Admin invalide.");
@@ -748,7 +780,6 @@
         switcher.value = currentRole;
       }
 
-      // Contrôle strict des rubriques selon le profil
       const allowedTabs = {
         gerant: ['caisse', 'ventes', 'dettes'],
         superviseur: ['caisse', 'stock', 'inventaire', 'ventes', 'dettes'],
@@ -808,7 +839,6 @@
       if (!currentAccount) return;
       const data = getAccountData(currentAccount.email);
 
-      // Select produits en caisse
       const sel = document.getElementById('inv-prod-select');
       sel.innerHTML = data.products.map(p => `<option value="${p.id}" data-price="${p.price}">${p.name} (Stock: ${p.qty})</option>`).join('');
       fillProductPrice();
@@ -964,13 +994,27 @@
 
     function renderStockTable(data) {
       const tbody = document.getElementById('stock-table-body');
-      tbody.innerHTML = data.products.map(p => `<tr>
-        <td><strong>${p.name}</strong></td>
-        <td>${p.price.toLocaleString('fr-FR')} FCFA</td>
-        <td>${p.qty}</td>
-        <td>${(p.price * p.qty).toLocaleString('fr-FR')} FCFA</td>
-        <td class="no-print"><button class="btn btn-danger btn-sm" onclick="deleteProduct(${p.id})">Supprimer</button></td>
-      </tr>`).join('');
+      let totalCA = 0;
+      let totalQty = 0;
+
+      tbody.innerHTML = data.products.map(p => {
+        const lineValue = p.price * p.qty;
+        totalCA += lineValue;
+        totalQty += p.qty;
+        return `<tr>
+          <td><strong>${p.name}</strong></td>
+          <td>${p.price.toLocaleString('fr-FR')} FCFA</td>
+          <td>${p.qty}</td>
+          <td><strong>${lineValue.toLocaleString('fr-FR')} FCFA</strong></td>
+          <td class="no-print"><button class="btn btn-danger btn-sm" onclick="deleteProduct(${p.id})">Supprimer</button></td>
+        </tr>`;
+      }).join('');
+
+      document.getElementById('stock-total-ca-kpi').textContent = totalCA.toLocaleString('fr-FR') + ' FCFA';
+      document.getElementById('stock-total-units-kpi').textContent = totalQty.toLocaleString('fr-FR') + ' unités';
+      document.getElementById('stock-total-refs-kpi').textContent = data.products.length + ' produits';
+      document.getElementById('stock-footer-qty').textContent = totalQty.toLocaleString('fr-FR');
+      document.getElementById('stock-footer-ca').textContent = totalCA.toLocaleString('fr-FR') + ' FCFA';
     }
 
     function renderInventoryTable(data) {
