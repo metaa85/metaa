@@ -1,0 +1,260 @@
+/* Fichier style.css — META'A */
+:root {
+  --green-dark: #0b2e1b;
+  --green-mid: #144d2e;
+  --gold: #d4af37;
+  --gold-light: #f3e5ab;
+  --bg: #f4f6f5;
+  --text: #1c2420;
+  --white: #ffffff;
+  --danger: #b91c1c;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.container {
+  max-width: 1150px;
+  margin: 24px auto;
+  padding: 20px;
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.brand-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-header.center {
+  flex-direction: column;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.logo-login {
+  width: 96px;
+  height: 96px;
+  border-radius: 20px;
+  object-fit: cover;
+  box-shadow: 0 4px 14px rgba(11, 46, 27, 0.25);
+}
+
+.logo-topbar {
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid var(--gold);
+}
+
+.badge-online {
+  background: #16a34a;
+  color: #fff;
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.auth-box {
+  max-width: 520px;
+}
+
+.tabs-auth {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ccc;
+  background: #eee;
+  cursor: pointer;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.tab-btn.active {
+  background: var(--green-dark);
+  color: var(--gold);
+  border-color: var(--green-dark);
+}
+
+.demo-info {
+  background: #f0fdf4;
+  border-left: 4px solid #16a34a;
+  padding: 10px;
+  font-size: 0.88rem;
+  border-radius: 6px;
+}
+
+label {
+  display: block;
+  margin: 10px 0 4px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-weight: 600;
+}
+
+.btn-primary {
+  background: var(--green-dark);
+  color: var(--gold);
+  margin-top: 12px;
+}
+
+.btn-secondary {
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: #fff;
+}
+
+.topbar {
+  background: var(--green-dark);
+  color: var(--white);
+  padding: 12px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.topbar strong {
+  color: var(--gold);
+  font-size: 1.2rem;
+  display: block;
+}
+
+.role-switcher {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.role-switcher button {
+  background: var(--green-mid);
+  color: #fff;
+  padding: 6px 10px;
+  font-size: 0.85rem;
+}
+
+.role-switcher button.btn-danger {
+  background: var(--danger);
+}
+
+.main-nav {
+  background: var(--green-mid);
+  padding: 8px 24px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  background: transparent;
+  color: #fff;
+  padding: 8px 14px;
+}
+
+.nav-btn.active {
+  background: var(--gold);
+  color: var(--green-dark);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 10px;
+  margin-bottom: 16px;
+}
+
+.form-row, .grid-3, .kpi-grid, .actions-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.kpi-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 14px;
+  border-radius: 10px;
+}
+
+.kpi-card span {
+  display: block;
+  font-size: 0.85rem;
+  color: #475569;
+}
+
+.kpi-card strong {
+  font-size: 1.35rem;
+  color: var(--green-dark);
+}
+
+.total-banner {
+  background: var(--green-dark);
+  color: var(--gold);
+  padding: 14px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  border-radius: 8px;
+  margin: 14px 0;
+  text-align: right;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+th, td {
+  border: 1px solid #e2e8f0;
+  padding: 10px;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+th {
+  background: #f1f5f9;
+}
