@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>META'A — Gestion Commerciale & Caisse</title>
+<meta name="theme-color" content="#1d4ed8">
+<style>
+  :root {
+    --emerald: #0b5d3b;
+    --emerald-dark: #064e3b;
+    --blue: #1d4ed8;
+    --blue-light: #eff6ff;
+    --bg: #f1f5f9;
+    --text: #0f172a;
+    --border: #cbd5e1;
+    --danger: #dc2626;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: var(--bg); color: var(--text); }
+  header {
+    background: linear-gradient(135deg, var(--emerald-dark), var(--blue));
+    color: #fff;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .logo-badge {
+    width: 42px; height: 42px; border-radius: 10px;
+    background: #064e3b; border: 2px solid #93c5fd;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; color: #facc15; font-size: 13px; letter-spacing: 0.5px;
+  }
+  .net-badge {
+    font-size: 12px; padding: 5px 12px; border-radius: 20px;
+    background: rgba(255,255,255,0.18);
+    display: flex; align-items: center; gap: 6px; font-weight: 600;
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .dot-online { background: #22c55e; box-shadow: 0 0 8px #22c55e; }
+  .dot-offline { background: #ef4444; box-shadow: 0 0 8px #ef4444; }
+
+  .container { max-width: 1050px; margin: 18px auto; padding: 0 12px; }
+  .card { background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); margin-bottom: 16px; }
+  h2, h3, h4 { margin-top: 0; color: var(--emerald-dark); }
+  label { font-size: 13px; font-weight: 600; color: #334155; display: block; margin-top: 8px; }
+  input, select, button {
+    padding: 10px 12px; margin: 4px 0 10px 0;
+    border-radius: 8px; border: 1px solid var(--border);
+    width: 100%; font-size: 14px;
+  }
+  button { background: var(--emerald); color: #fff; font-weight: 600; border: none; cursor: pointer; }
+  button:hover { opacity: 0.93; }
+  button.blue { background: var(--blue); }
+  button.danger { background: var(--danger); }
+  button.gray { background: #64748b; }
+  button.sm { padding: 6px 10px; font-size: 12px; width: auto; margin: 0; }
+
+  .tabs-auth { display: flex; gap: 8px; margin-bottom: 14px; }
+  .tabs-auth button { background: #e2e8f0; color: #0f172a; }
+  .tabs-auth button.active { background: var(--blue); color: #fff; }
+
+  .top-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid #e2e8f0; margin-bottom: 14px;
+  }
+  .switch-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+
+  nav.main-nav { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+  nav.main-nav button { width: auto; flex: 1 1 130px; background: #e2e8f0; color: #0f172a; margin: 0; }
+  nav.main-nav button.active { background: var(--blue); color: #fff; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+  .stat-card {
+    background: var(--blue-light); border-left: 4px solid var(--blue);
+    padding: 12px 14px; border-radius: 8px;
+  }
+  .stat-card.green { background: #ecfdf5; border-left-color: var(--emerald); }
+  .stat-card.red { background: #fef2f2; border-left-color: var(--danger); }
+  .stat-label { font-size: 11px; font-weight: 700; color: #475569; text-transform: uppercase; }
+  .stat-val { font-size: 18px; font-weight: 800; color: #0f172a; margin-top: 4px; }
+
+  .info-box {
+    background: var(--blue-light); border-left: 4px solid var(--blue);
+    padding: 10px 14px; border-radius: 6px; font-size: 13px; color: #1e3a8a; margin-bottom: 12px;
+  }
+  .edit-box {
+    background: #f8fafc; border: 2px solid #93c5fd;
+    padding: 14px; border-radius: 10px; margin-bottom: 16px;
+  }
+
+  .table-wrap { overflow-x: auto; margin-top: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 10px 8px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+  th { background: #f8fafc; color: #334155; font-weight: 700; }
+  tfoot td { font-weight: 800; background: #f1f5f9; }
+
+  .actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  .pill { padding: 3px 8px; border-radius: 12px; font-size: 11px; font-weight: 700; }
+  .pill-ok { background: #dcfce7; color: #166534; }
+  .pill-bad { background: #fee2e2; color: #991b1b; }
+  .hidden { display: none !important; }
+
+  @media print {
+    header, nav.main-nav, .no-print, .top-bar { display: none !important; }
+    .card { box-shadow: none; border: 1px solid #ccc; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo-badge">META'A</div>
+    <div>
+      <strong style="font-size:17px;">META'A</strong>
+      <div style="font-size:12px; opacity:0.9;">Gestion Commerciale & Caisse</div>
+    </div>
+  </div>
+  <span id="netStatus" class="net-badge">
+    <span id="netDot" class="dot dot-online"></span>
+    <span id="netText">En ligne</span>
+  </span>
+</header>
+
+<div class="container">
+
+  <!-- AUTHENTIFICATION -->
+  <div id="authBox" class="card">
+    <h3>Espace multi-profils sur compte email unique</h3>
+    <div class="tabs-auth">
+      <button id="tabBtnLogin" class="active" onclick="switchAuthTab('login')">Se connecter</button>
+      <button id="tabBtnReg" onclick="switchAuthTab('reg')">Créer un compte mail</button>
+    </div>
+
+    <div id="panelLogin">
+      <div class="info-box">
+        Compte démo pré-configuré : <strong>metaa.gestion@gmail.com</strong> (PINs : Caissière/Gérant <strong>1111</strong> | Superviseur <strong>2222</strong> | Propriétaire <strong>2410</strong>)
+      </div>
+      <label>Adresse Email du compte établissement (ou Identifiant Super-Admin)</label>
+      <input id="loginMail" type="text" placeholder="Ex: metaa.gestion@gmail.com ou megnembole@gmail.com">
+
+      <label>Profil connecté sur ce compte</label>
+      <select id="loginRole">
+        <option value="gerant">Caissière / Gérant (Caisse, Factures, Ventes & Dettes)</option>
+        <option value="superviseur">Superviseur (Caisse, Stock, Inventaire, Ventes & Dettes)</option>
+        <option value="proprio">Propriétaire (Accès complet commerce + Stock + Bilan)</option>
+        <option value="admin">Super-Admin (Gestion totale plateforme)</option>
+      </select>
+
+      <label>Code PIN ou mot de passe du profil sélectionné</label>
+      <input id="loginPin" type="password" placeholder="Entrez votre code PIN">
+
+      <button onclick="connecter()">Ouvrir la session META'A</button>
+    </div>
+
+    <div id="panelReg" class="hidden">
+      <label>Nom de l'établissement / Boutique</label>
+      <input id="regName" placeholder="Ex: META'A">
+
+      <label>Adresse Email principale du compte (partagée par l'équipe)</label>
+      <input id="regMail" type="email" placeholder="Ex: megnembole@gmail.com">
+
+      <p style="font-size:13px; font-weight:700; margin-bottom:4px;">Définir les 3 Codes PIN d'accès sur ce même compte mail :</p>
+      <div class="grid-3">
+        <div>
+          <label>PIN Caissière / Gérant</label>
+          <input id="regPinG" value="1111">
+        </div>
+        <div>
+          <label>PIN Superviseur</label>
+          <input id="regPinS" value="2222">
+        </div>
+        <div>
+          <label>PIN Propriétaire</label>
+          <input id="regPinP" value="2410">
+        </div>
+      </div>
+      <button class="blue" onclick="creerCompte()">Créer le compte mail et activer les 3 accès</button>
+    </div>
+  </div>
+
+  <!-- APPLICATION PRINCIPALE -->
+  <div id="appBox" class="card hidden">
+    <div class="top-bar">
+      <div>
+        <strong id="shopTitle" style="font-size:18px; color:var(--emerald-dark);">META'A</strong>
+        <div style="font-size:12px; color:#475569;">
+          <span id="shopMailLabel"></span> — <span id="roleBadge" class="pill pill-ok"></span>
+        </div>
+      </div>
+      <div class="switch-btns no-print">
+        <button class="sm gray" onclick="basculerProfil('gerant')">Basculer : Caissière</button>
+        <button class="sm gray" onclick="basculerProfil('superviseur')">Basculer : Superviseur</button>
+        <button class="sm blue" onclick="basculerProfil('proprio')">Basculer : Propriétaire</button>
+        <button class="sm danger" onclick="deconnecter()">Verrouiller / Quitter</button>
+      </div>
+    </div>
+
+    <nav class="main-nav no-print">
+      <button id="nav-caisse" class="active" onclick="tab('caisse')">Caisse & Facture</button>
+      <button id="nav-stock" onclick="tab('stock')">Stock</button>
+      <button id="nav-inventaire" onclick="tab('inventaire')">Inventaire</button>
+      <button id="nav-ventes" onclick="tab('ventes')">Ventes</button>
+      <button id="nav-dettes" onclick="tab('dettes')">Grande Rubrique Dettes</button>
+      <button id="nav-bilan" onclick="tab('bilan')">Bilan</button>
+      <button id="nav-admin" class="hidden" onclick="tab('admin')">Super-Admin</button>
+    </nav>
+
+    <!-- 1. CAISSE & FACTURE MULTI-PRODUITS -->
+    <section id="sec-caisse">
+      <div class="top-bar">
+        <h4>Option Facture Multi-Produits (Payant ou En Dette)</h4>
+        <button class="sm blue no-print" onclick="window.print()">Imprimer / PDF</button>
+      </div>
+
+      <div class="grid-3 no-print">
+        <div>
+          <label>Sélectionner un produit du stock</label>
+          <select id="selProdCaisse" onchange="majPrixCaisse()"></select>
+        </div>
+        <div>
+          <label>Prix unitaire (FCFA)</label>
+          <input id="prixCaisse" type="number" readonly>
+        </div>
+        <div>
+          <label>Quantité</label>
+          <input id="qteCaisse" type="number" value="1" min="1">
+        </div>
+      </div>
+      <button class="blue no-print" onclick="ajouterAuPanier()">+ Ajouter à la facture</button>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Produit</th>
+              <th>Prix Unitaire</th>
+              <th>Quantité</th>
+              <th>Sous-total (FCFA)</th>
+              <th class="no-print">Action</th>
+            </tr>
+          </thead>
+          <tbody id="panierBody">
+            <tr><td colspan="5" style="text-align:center; color:#64748b;">Aucun produit ajouté à la facture en cours.</td></tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="3">TOTAL GLOBAL FACTURE :</td>
+              <td colspan="2" id="totalPanier">0 FCFA</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="grid-3 no-print" style="margin-top:12px;">
+        <div>
+          <label>Statut de règlement de la facture</label>
+          <select id="statutFacture">
+            <option value="Payée">Facture Payante (Réglée immédiatement)</option>
+            <option value="Dette">Facture En Dette (Envoyée dans Dettes)</option>
+          </select>
+        </div>
+        <div>
+          <label>Mode d'encaissement</label>
+          <select id="modeEncaissement">
+            <option value="Espèces">Espèces</option>
+            <option value="Airtel Money">Airtel Money</option>
+            <option value="Moov Money">Moov Money</option>
+          </select>
+        </div>
+        <div>
+          <label>Nom du client (Obligatoire si En Dette)</label>
+          <input id="clientFacture" placeholder="Nom du client">
+        </div>
+      </div>
+
+      <div class="actions no-print" style="margin-top:8px;">
+        <button style="flex:2;" onclick="validerFacture()">Valider la Facture</button>
+        <button class="danger" style="flex:1;" onclick="viderPanier()">Vider la facture</button>
+      </div>
+    </section>
+
+    <!-- 2. GESTION DU STOCK & TARIFS -->
+    <section id="sec-stock" class="hidden">
+      <div class="top-bar">
+        <h4>Gestion du Stock & Tarifs (FCFA)</h4>
+        <button class="sm blue no-print" onclick="window.print()">PDF Stock</button>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:14px;">
+        <div class="stat-card green">
+          <div class="stat-label">Chiffre d'affaires estimé en stock</div>
+          <div class="stat-val" id="statValeurStock">0 FCFA</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total unités disponibles</div>
+          <div class="stat-val" id="statUnitesStock">0 articles</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Références produits</div>
+          <div class="stat-val" id="statRefsStock">0 produits</div>
+        </div>
+      </div>
+
+      <!-- PANNEAU MODIFICATION PRODUIT (PROPRIÉTAIRE UNIQUEMENT) -->
+      <div id="editStockBox" class="edit-box hidden no-print">
+        <strong style="color:var(--blue); font-size:14px;">Modifier le produit (Option Propriétaire)</strong>
+        <input id="editProdIdx" type="hidden">
+        <div class="grid-3">
+          <div>
+            <label>Nom du produit</label>
+            <input id="editProdNom" placeholder="Nom du produit">
+          </div>
+          <div>
+            <label>Prix de vente (FCFA)</label>
+            <input id="editProdPrix" type="number" min="0" placeholder="Prix FCFA">
+          </div>
+          <div>
+            <label>Quantité en stock</label>
+            <input id="editProdQte" type="number" min="0" placeholder="Quantité">
+          </div>
+        </div>
+        <div class="actions">
+          <button class="blue sm" onclick="enregistrerModifProduit()">Enregistrer la modification</button>
+          <button class="gray sm" onclick="annulerModifProduit()">Annuler</button>
+        </div>
+      </div>
+
+      <div id="proprioNotice" class="info-box hidden no-print">
+        Mode <strong>Propriétaire</strong> actif : vous pouvez <strong>modifier</strong> ou <strong>supprimer</strong> n'importe quel produit dans le tableau ci-dessous.
+      </div>
+
+      <!-- AJOUT PRODUIT -->
+      <div class="grid-3 no-print">
+        <div>
+          <label>Nom du produit</label>
+          <input id="newProdNom" placeholder="Ex: Régab 65cl">
+        </div>
+        <div>
+          <label>Prix de vente (FCFA)</label>
+          <input id="newProdPrix" type="number" min="0" placeholder="Ex: 600">
+        </div>
+        <div>
+          <label>Quantité en stock</label>
+          <input id="newProdQte" type="number" min="0" placeholder="Ex: 24">
+        </div>
+      </div>
+      <button class="no-print" onclick="ajouterProduit()">Enregistrer au stock</button>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Produit</th>
+              <th>Prix Vente</th>
+              <th>Stock Disponible</th>
+              <th>Valeur Stock / CA Potentiel</th>
+              <th id="thStockAction" class="no-print">Action (Propriétaire)</th>
+            </tr>
+          </thead>
+          <tbody id="stockBody"></tbody>
+          <tfoot>
+            <tr>
+              <td colspan="2">TOTAL GÉNÉRAL EN STOCK (CHIFFRE D'AFFAIRES ESTIMÉ)</td>
+              <td id="footUnites">0</td>
+              <td id="footValeur">0 FCFA</td>
+              <td class="no-print"></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. INVENTAIRE PHYSIQUE & ÉCARTS -->
+    <section id="sec-inventaire" class="hidden">
+      <div class="top-bar">
+        <h4>Inventaire Physique & Écarts</h4>
+        <button class="sm blue no-print" onclick="window.print()">PDF Inventaire</button>
+      </div>
+      <p style="font-size:13px; color:#475569;">Saisissez le stock physique compté pour vérifier les écarts par rapport au stock théorique.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Produit</th>
+              <th>Stock Théorique</th>
+              <th>Stock Physique Compté</th>
+              <th>Écart</th>
+            </tr>
+          </thead>
+          <tbody id="invBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. HISTORIQUE DES VENTES -->
+    <section id="sec-ventes" class="hidden">
+      <div class="top-bar">
+        <h4>Historique des Ventes & Factures</h4>
+        <button class="sm blue no-print" onclick="window.print()">PDF Ventes</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Réf. Facture</th>
+              <th>Client</th>
+              <th>Détail des Produits</th>
+              <th>Statut / Mode</th>
+              <th>Total (FCFA)</th>
+              <th>Profil</th>
+            </tr>
+          </thead>
+          <tbody id="ventesBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. GRANDE RUBRIQUE DETTES -->
+    <section id="sec-dettes" class="hidden">
+      <div class="top-bar">
+        <h4>Grande Rubrique Dettes (Factures à Crédit)</h4>
+        <button class="sm blue no-print" onclick="window.print()">PDF Dettes</button>
+      </div>
+      <div class="stat-card red" style="margin-bottom:12px;">
+        <div class="stat-label">Total des créances clients en cours</div>
+        <div class="stat-val" id="statTotalDettes">0 FCFA</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Réf.</th>
+              <th>Client</th>
+              <th>Articles Regroupés</th>
+              <th>Montant Initial</th>
+              <th>Reste à Payer</th>
+              <th class="no-print">Règlement</th>
+            </tr>
+          </thead>
+          <tbody id="dettesBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. BILAN FINANCIER -->
+    <section id="sec-bilan" class="hidden">
+      <div class="top-bar">
+        <h4>Bilan Financier (Propriétaire)</h4>
+        <button class="sm blue no-print" onclick="window.print()">PDF Bilan</button>
+      </div>
+      <div class="grid-3">
+        <div class="stat-card">
+          <div class="stat-label">Chiffre d'affaires réalisé</div>
+          <div class="stat-val" id="bilanCA">0 FCFA</div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-label">Encaissements réels (Payés)</div>
+          <div class="stat-val" id="bilanEncaisse">0 FCFA</div>
+        </div>
+        <div class="stat-card red">
+          <div class="stat-label">Dettes clients restantes</div>
+          <div class="stat-val" id="bilanDettes">0 FCFA</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PANNEAU SUPER-ADMIN -->
+    <section id="sec-admin" class="hidden">
+      <div class="top-bar">
+        <h4>Panneau Super-Admin — MEGNEXAVIER</h4>
+        <button class="sm blue no-print" onclick="exporterJSON()">Sauvegarde JSON</button>
+      </div>
+      <p style="font-size:13px; color:#475569;">Gestion centralisée de tous les comptes emails créés, des codes PIN et du statut d'accès.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Établissement</th>
+              <th>Compte Email</th>
+              <th>PIN Caissière</th>
+              <th>PIN Superviseur</th>
+              <th>PIN Propriétaire</th>
+              <th>Statut</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="adminBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = "metaa_multi_accounts_v2";
+let dbLocal = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+
+if (!dbLocal) {
+  dbLocal = {
+    "metaa.gestion@gmail.com": {
+      name: "META'A",
+      mail: "metaa.gestion@gmail.com",
+      active: true,
+      pins: { gerant: "1111", superviseur: "2222", proprio: "2410" },
+      stock: [
+        { nom: "Régab 65cl", prix: 600, qte: 48 },
+        { nom: "Castel 65cl", prix: 600, qte: 36 },
+        { nom: "Beaufort 50cl", prix: 600, qte: 24 }
+      ],
+      ventes: [],
+      dettes: []
+    }
+  };
+  sauvegarderDB();
+}
+
+let currentMail = null;
+let currentRole = null;
+let panier = [];
+
+function sauvegarderDB() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(dbLocal));
+}
+
+function majReseau() {
+  const online = navigator.onLine;
+  document.getElementById("netDot").className = "dot " + (online ? "dot-online" : "dot-offline");
+  document.getElementById("netText").textContent = online ? "En ligne" : "Hors ligne";
+}
+window.addEventListener("online", majReseau);
+window.addEventListener("offline", majReseau);
+majReseau();
+
+function switchAuthTab(mode) {
+  document.getElementById("panelLogin").classList.toggle("hidden", mode !== "login");
+  document.getElementById("panelReg").classList.toggle("hidden", mode !== "reg");
+  document.getElementById("tabBtnLogin").classList.toggle("active", mode === "login");
+  document.getElementById("tabBtnReg").classList.toggle("active", mode === "reg");
+}
+
+function creerCompte() {
+  const name = document.getElementById("regName").value.trim();
+  const mail = document.getElementById("regMail").value.trim().toLowerCase();
+  const pG = document.getElementById("regPinG").value.trim();
+  const pS = document.getElementById("regPinS").value.trim();
+  const pP = document.getElementById("regPinP").value.trim();
+
+  if (!name || !mail || !pG || !pS || !pP) {
+    return alert("Veuillez renseigner le nom, l'adresse email et les 3 codes PIN.");
+  }
+  if (new Set([pG, pS, pP]).size < 3) {
+    return alert("Les 3 codes PIN (Caissière, Superviseur, Propriétaire) doivent être différents.");
+  }
+  if (dbLocal[mail]) {
+    return alert("Un compte existe déjà avec cet email.");
+  }
+
+  dbLocal[mail] = {
+    name,
+    mail,
+    active: true,
+    pins: { gerant: pG, superviseur: pS, proprio: pP },
+    stock: [],
+    ventes: [],
+    dettes: []
+  };
+  sauvegarderDB();
+  alert("Compte créé avec succès pour " + mail + " !");
+  document.getElementById("loginMail").value = mail;
+  switchAuthTab("login");
+}
+
+function connecter() {
+  const mail = document.getElementById("loginMail").value.trim().toLowerCase();
+  const role = document.getElementById("loginRole").value;
+  const pin = document.getElementById("loginPin").value.trim();
+
+  if (role === "admin" && mail === "megnexavier" && pin === "deputedepute") {
+    currentMail = "ADMIN";
+    currentRole = "admin";
+    ouvrirSession("ADMINISTRATION PLATEFORME", "Super-Admin");
+    tab("admin");
+    return;
+  }
+
+  const compte = dbLocal[mail];
+  if (!compte) return alert("Compte email introuvable.");
+  if (!compte.active) return alert("Ce compte a été bloqué par le Super-Admin.");
+  if (compte.pins[role] !== pin) return alert("Code PIN incorrect pour ce profil.");
+
+  currentMail = mail;
+  currentRole = role;
+  const labels = { gerant: "CAISSIÈRE / GÉRANT", superviseur: "SUPERVISEUR", proprio: "PROPRIÉTAIRE" };
+  ouvrirSession(compte.name, labels[role]);
+  tab("caisse");
+}
+
+function basculerProfil(nouveauRole) {
+  if (currentMail === "ADMIN") return;
+  const compte = dbLocal[currentMail];
+  const labels = { gerant: "Caissière / Gérant", superviseur: "Superviseur", proprio: "Propriétaire" };
+  const code = prompt("Entrez le code PIN pour basculer vers " + labels[nouveauRole] + " :");
+  if (code === null) return;
+  if (compte.pins[nouveauRole] !== code.trim()) {
+    return alert("Code PIN incorrect.");
+  }
+  currentRole = nouveauRole;
+  const badges = { gerant: "CAISSIÈRE / GÉRANT", superviseur: "SUPERVISEUR", proprio: "PROPRIÉTAIRE" };
+  ouvrirSession(compte.name, badges[nouveauRole]);
+}
+
+function ouvrirSession(nomEtab, roleText) {
+  document.getElementById("authBox").classList.add("hidden");
+  document.getElementById("appBox").classList.remove("hidden");
+  document.getElementById("shopTitle").textContent = nomEtab;
+  document.getElementById("shopMailLabel").textContent = currentMail;
+  document.getElementById("roleBadge").textContent = roleText;
+
+  const isAdmin = currentRole === "admin";
+  const isProprio = currentRole === "proprio";
+
+  document.getElementById("nav-admin").classList.toggle("hidden", !isAdmin);
+  document.getElementById("nav-bilan").classList.toggle("hidden", currentRole === "gerant");
+  document.getElementById("proprioNotice").classList.toggle("hidden", !isProprio);
+  annulerModifProduit();
+  rafraichirTout();
+}
+
+function deconnecter() {
+  currentMail = null;
+  currentRole = null;
+  panier = [];
+  document.getElementById("appBox").classList.add("hidden");
+  document.getElementById("authBox").classList.remove("hidden");
+  document.getElementById("loginPin").value = "";
+}
+
+function tab(id) {
+  document.querySelectorAll("#appBox section").forEach(s => s.classList.add("hidden"));
+  document.getElementById("sec-" + id).classList.remove("hidden");
+  document.querySelectorAll("nav.main-nav button").forEach(b => b.classList.remove("active"));
+  const btn = document.getElementById("nav-" + id);
+  if (btn) btn.classList.add("active");
+  rafraichirTout();
+}
+
+/* --- GESTION DU STOCK + MODIFICATION & SUPPRESSION PROPRIÉTAIRE --- */
+function ajouterProduit() {
+  const compte = dbLocal[currentMail];
+  if (!compte) return;
+  const nom = document.getElementById("newProdNom").value.trim();
+  const prix = parseFloat(document.getElementById("newProdPrix").value);
+  const qte = parseInt(document.getElementById("newProdQte").value, 10);
+
+  if (!nom || isNaN(prix) || prix < 0 || isNaN(qte) || qte < 0) {
+    return alert("Veuillez saisir un nom, un prix et une quantité valides.");
+  }
+
+  const exist = compte.stock.find(p => p.nom.toLowerCase() === nom.toLowerCase());
+  if (exist) {
+    exist.prix = prix;
+    exist.qte += qte;
+  } else {
+    compte.stock.push({ nom, prix, qte });
+  }
+
+  document.getElementById("newProdNom").value = "";
+  document.getElementById("newProdPrix").value = "";
+  document.getElementById("newProdQte").value = "";
+  sauvegarderDB();
+  rafraichirTout();
+}
+
+function ouvrirModifProduit(idx) {
+  if (currentRole !== "proprio") {
+    return alert("Seul le Propriétaire peut modifier un produit.");
+  }
+  const compte = dbLocal[currentMail];
+  const p = compte.stock[idx];
+  if (!p) return;
+
+  document.getElementById("editProdIdx").value = idx;
+  document.getElementById("editProdNom").value = p.nom;
+  document.getElementById("editProdPrix").value = p.prix;
+  document.getElementById("editProdQte").value = p.qte;
+  document.getElementById("editStockBox").classList.remove("hidden");
+  document.getElementById("editProdNom").focus();
+}
+
+function annulerModifProduit() {
+  document.getElementById("editStockBox").classList.add("hidden");
+  document.getElementById("editProdIdx").value = "";
+}
+
+function enregistrerModifProduit() {
+  if (currentRole !== "proprio") {
+    return alert("Action réservée au Propriétaire.");
+  }
+  const idx = parseInt(document.getElementById("editProdIdx").value, 10);
+  const nom = document.getElementById("editProdNom").value.trim();
+  const prix = parseFloat(document.getElementById("editProdPrix").value);
+  const qte = parseInt(document.getElementById("editProdQte").value, 10);
+
+  if (!nom || isNaN(prix) || prix < 0 || isNaN(qte) || qte < 0) {
+    return alert("Valeurs invalides.");
+  }
+
+  const compte = dbLocal[currentMail];
+  if (!compte.stock[idx]) return;
+  compte.stock[idx] = { nom, prix, qte };
+  sauvegarderDB();
+  annulerModifProduit();
+  rafraichirTout();
+}
+
+function supprimerProduit(idx) {
+  if (currentRole !== "proprio") {
+    return alert("Seul le Propriétaire peut supprimer un produit.");
+  }
+  const compte = dbLocal[currentMail];
+  const p = compte.stock[idx];
+  if (!p) return;
+  if (!confirm("Supprimer définitivement « " + p.nom + " » du stock ?")) return;
+
+  compte.stock.splice(idx, 1);
+  sauvegarderDB();
+  if (document.getElementById("editProdIdx").value !== "" && parseInt(document.getElementById("editProdIdx").value, 10) === idx) {
+    annulerModifProduit();
+  }
+  rafraichirTout();
+}
+
+/* --- CAISSE & PANIER MULTI-PRODUITS --- */
+function majPrixCaisse() {
+  const compte = dbLocal[currentMail];
+  if (!compte) return;
+  const idx = document.getElementById("selProdCaisse").value;
+  const p = compte.stock[idx];
+  document.getElementById("prixCaisse").value = p ? p.prix : 0;
+}
+
+function ajouterAuPanier() {
+  const compte = dbLocal[currentMail];
+  const idx = parseInt(document.getElementById("selProdCaisse").value, 10);
+  const qte = parseInt(document.getElementById("qteCaisse").value, 10);
+  const p = compte.stock[idx];
+
+  if (!p || isNaN(qte) || qte <= 0) return alert("Sélectionnez un produit et une quantité valide.");
+  const dejaPris = panier.filter(item => item.idx === idx).reduce((s, i) => s + i.qte, 0);
+  if (dejaPris + qte > p.qte) return alert("Stock insuffisant (" + p.qte + " disponibles).");
+
+  const exist = panier.find(item => item.idx === idx);
+  if (exist) {
+    exist.qte += qte;
+  } else {
+    panier.push({ idx, nom: p.nom, prix: p.prix, qte });
+  }
+  document.getElementById("qteCaisse").value = 1;
+  afficherPanier();
+}
+
+function retirerDuPanier(i) {
+  panier.splice(i, 1);
+  afficherPanier();
+}
+
+function viderPanier() {
+  panier = [];
+  afficherPanier();
+}
+
+function afficherPanier() {
+  const tbody = document.getElementById("panierBody");
+  if (panier.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:#64748b;">Aucun produit ajouté à la facture en cours.</td></tr>';
+    document.getElementById("totalPanier").textContent = "0 FCFA";
+    return;
+  }
+  let total = 0;
+  tbody.innerHTML = panier.map((item, i) => {
+    const st = item.prix * item.qte;
+    total += st;
+    return `<tr>
+      <td>${item.nom}</td>
+      <td>${item.prix.toLocaleString()} FCFA</td>
+      <td>${item.qte}</td>
+      <td><strong>${st.toLocaleString()} FCFA</strong></td>
+      <td class="no-print"><button class="danger sm" onclick="retirerDuPanier(${i})">Retirer</button></td>
+    </tr>`;
+  }).join("");
+  document.getElementById("totalPanier").textContent = total.toLocaleString() + " FCFA";
+}
+
+function validerFacture() {
+  if (panier.length === 0) return alert("Ajoutez au moins un produit à la facture.");
+  const compte = dbLocal[currentMail];
+  const statut = document.getElementById("statutFacture").value;
+  const mode = document.getElementById("modeEncaissement").value;
+  const client = document.getElementById("clientFacture").value.trim() || "Client Comptoir";
+
+  if (statut === "Dette" && !document.getElementById("clientFacture").value.trim()) {
+    return alert("Le nom du client est obligatoire pour une facture en dette.");
+  }
+
+  let total = 0;
+  const details = [];
+  panier.forEach(item => {
+    const prod = compte.stock[item.idx];
+    if (prod) prod.qte = Math.max(0, prod.qte - item.qte);
+    total += item.prix * item.qte;
+    details.push(`${item.nom} (x${item.qte})`);
+  });
+
+  const ref = "FAC-" + Date.now().toString().slice(-6);
+  const dateStr = new Date().toLocaleString("fr-FR");
+
+  compte.ventes.unshift({
+    date: dateStr,
+    ref,
+    client,
+    details: details.join(", "),
+    statut: statut === "Payée" ? "Payée (" + mode + ")" : "En Dette",
+    total,
+    profil: currentRole
+  });
+
+  if (statut === "Dette") {
+    compte.dettes.unshift({
+      date: dateStr,
+      ref,
+      client,
+      details: details.join(", "),
+      initial: total,
+      reste: total
+    });
+  }
+
+  panier = [];
+  document.getElementById("clientFacture").value = "";
+  sauvegarderDB();
+  afficherPanier();
+  rafraichirTout();
+  alert("Facture " + ref + " enregistrée !");
+}
+
+function reglerDette(idx) {
+  const compte = dbLocal[currentMail];
+  const d = compte.dettes[idx];
+  if (!d) return;
+  const montant = parseFloat(prompt("Montant réglé par " + d.client + " (Reste : " + d.reste + " FCFA) :", d.reste));
+  if (isNaN(montant) || montant <= 0) return;
+  d.reste = Math.max(0, d.reste - montant);
+  sauvegarderDB();
+  rafraichirTout();
+}
+
+/* --- RAFRAÎCHISSEMENT GLOBAL --- */
+function rafraichirTout() {
+  if (currentRole === "admin") {
+    const adminBody = document.getElementById("adminBody");
+    adminBody.innerHTML = Object.values(dbLocal).map(c => `
+      <tr>
+        <td><strong>${c.name}</strong></td>
+        <td>${c.mail}</td>
+        <td>${c.pins.gerant}</td>
+        <td>${c.pins.superviseur}</td>
+        <td>${c.pins.proprio}</td>
+        <td><span class="pill ${c.active ? 'pill-ok' : 'pill-bad'}">${c.active ? 'Actif' : 'Bloqué'}</span></td>
+        <td><button class="sm ${c.active ? 'danger' : 'blue'}" onclick="toggleCompte('${c.mail}')">${c.active ? 'Bloquer' : 'Activer'}</button></td>
+      </tr>
+    `).join("");
+    return;
+  }
+
+  const compte = dbLocal[currentMail];
+  if (!compte) return;
+  const isProprio = currentRole === "proprio";
+
+  // Select Caisse
+  const sel = document.getElementById("selProdCaisse");
+  sel.innerHTML = compte.stock.map((p, i) => `<option value="${i}">${p.nom} — ${p.prix} FCFA (Stock: ${p.qte})</option>`).join("");
+  majPrixCaisse();
+
+  // Tableau Stock
+  let totalUnites = 0;
+  let totalValeur = 0;
+  document.getElementById("stockBody").innerHTML = compte.stock.map((p, i) => {
+    const val = p.prix * p.qte;
+    totalUnites += p.qte;
+    totalValeur += val;
+    return `<tr>
+      <td><strong>${p.nom}</strong></td>
+      <td>${p.prix.toLocaleString()} FCFA</td>
+      <td>${p.qte}</td>
+      <td>${val.toLocaleString()} FCFA</td>
+      <td class="no-print">
+        ${isProprio ? `
+          <div class="actions">
+            <button class="blue sm" onclick="ouvrirModifProduit(${i})">Modifier</button>
+            <button class="danger sm" onclick="supprimerProduit(${i})">Supprimer</button>
+          </div>
+        ` : '<span style="color:#94a3b8; font-size:12px;">Propriétaire requis</span>'}
+      </td>
+    </tr>`;
+  }).join("");
+
+  document.getElementById("statValeurStock").textContent = totalValeur.toLocaleString() + " FCFA";
+  document.getElementById("statUnitesStock").textContent = totalUnites + " articles";
+  document.getElementById("statRefsStock").textContent = compte.stock.length + " produits";
+  document.getElementById("footUnites").textContent = totalUnites;
+  document.getElementById("footValeur").textContent = totalValeur.toLocaleString() + " FCFA";
+
+  // Inventaire
+  document.getElementById("invBody").innerHTML = compte.stock.map((p, i) => `
+    <tr>
+      <td>${p.nom}</td>
+      <td>${p.qte}</td>
+      <td><input type="number" value="${p.qte}" style="width:100px; margin:0;" oninput="document.getElementById('ecart-${i}').textContent = (this.value - ${p.qte})"></td>
+      <td id="ecart-${i}" style="font-weight:700;">0</td>
+    </tr>
+  `).join("");
+
+  // Ventes
+  document.getElementById("ventesBody").innerHTML = compte.ventes.map(v => `
+    <tr>
+      <td>${v.date}</td>
+      <td>${v.ref}</td>
+      <td>${v.client}</td>
+      <td>${v.details}</td>
+      <td>${v.statut}</td>
+      <td><strong>${v.total.toLocaleString()} FCFA</strong></td>
+      <td>${v.profil}</td>
+    </tr>
+  `).join("");
+
+  // Dettes
+  let totalDettes = 0;
+  document.getElementById("dettesBody").innerHTML = compte.dettes.map((d, i) => {
+    totalDettes += d.reste;
+    return `<tr>
+      <td>${d.date}</td>
+      <td>${d.ref}</td>
+      <td><strong>${d.client}</strong></td>
+      <td>${d.details}</td>
+      <td>${d.initial.toLocaleString()} FCFA</td>
+      <td style="color:var(--danger); font-weight:700;">${d.reste.toLocaleString()} FCFA</td>
+      <td class="no-print">${d.reste > 0 ? `<button class="sm blue" onclick="reglerDette(${i})">Encaisser</button>` : '<span class="pill pill-ok">Soldée</span>'}</td>
+    </tr>`;
+  }).join("");
+  document.getElementById("statTotalDettes").textContent = totalDettes.toLocaleString() + " FCFA";
+
+  // Bilan
+  const caTotal = compte.ventes.reduce((s, v) => s + v.total, 0);
+  const encaisseTotal = Math.max(0, caTotal - totalDettes);
+  document.getElementById("bilanCA").textContent = caTotal.toLocaleString() + " FCFA";
+  document.getElementById("bilanEncaisse").textContent = encaisseTotal.toLocaleString() + " FCFA";
+  document.getElementById("bilanDettes").textContent = totalDettes.toLocaleString() + " FCFA";
+}
+
+function toggleCompte(mail) {
+  dbLocal[mail].active = !dbLocal[mail].active;
+  sauvegarderDB();
+  rafraichirTout();
+}
+
+function exporterJSON() {
+  const blob = new Blob([JSON.stringify(dbLocal, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "sauvegarde-metaa.json";
+  a.click();
+}
+</script>
+</body>
+</html>
