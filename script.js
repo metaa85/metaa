@@ -7,7 +7,8 @@ let state = JSON.parse(localStorage.getItem('metaa_data')) || {
       pins: { caissiere: "1111", superviseur: "2222", proprietaire: "2410" },
       active: true,
       products: [],
-      sales: []
+      sales: [],
+      losses: []
     }
   ],
   currentAccountEmail: null,
@@ -21,7 +22,11 @@ function saveState() {
 }
 
 function getCurrentAccount() {
-  return state.accounts.find(a => a.email === state.currentAccountEmail);
+  const acc = state.accounts.find(a => a.email === state.currentAccountEmail);
+  if (acc && !Array.isArray(acc.losses)) {
+    acc.losses = [];
+  }
+  return acc;
 }
 
 function switchAuthTab(tab) {
@@ -50,7 +55,8 @@ function handleRegister(e) {
     },
     active: true,
     products: [],
-    sales: []
+    sales: [],
+    losses: []
   });
   saveState();
   alert("Compte créé avec succès ! Vous pouvez vous connecter.");
@@ -94,6 +100,7 @@ function openApp() {
   document.getElementById('app-screen').classList.remove('hidden');
   const acc = getCurrentAccount();
   document.getElementById('current-shop-label').textContent = `${acc.name} — Profil : ${state.currentRole.toUpperCase()}`;
+  cancelEditProduct();
   refreshAll();
 }
 
@@ -122,6 +129,9 @@ function showSection(sectionId) {
   });
 }
 
+// ==========================================
+// GESTION DU STOCK (AJOUT, MODIFICATION, SUPPRESSION)
+// ==========================================
 function addProduct() {
   const acc = getCurrentAccount();
   const name = document.getElementById('prod-name').value.trim();
@@ -137,13 +147,138 @@ function addProduct() {
   refreshAll();
 }
 
+function editProduct(id) {
+  if (state.currentRole !== 'proprietaire' && state.currentRole !== 'superadmin') {
+    return alert("Seul le Propriétaire peut modifier un produit en stock.");
+  }
+  const acc = getCurrentAccount();
+  const prod = acc.products.find(p => p.id === id);
+  if (!prod) return;
+
+  const panel = document.getElementById('edit-stock-panel');
+  if (panel) {
+    document.getElementById('edit-prod-id').value = prod.id;
+    document.getElementById('edit-prod-name').value = prod.name;
+    document.getElementById('edit-prod-price').value = prod.price;
+    document.getElementById('edit-prod-qty').value = prod.qty;
+    panel.classList.remove('hidden');
+    panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+}
+
+function saveEditedProduct() {
+  if (state.currentRole !== 'proprietaire' && state.currentRole !== 'superadmin') {
+    return alert("Action réservée au Propriétaire.");
+  }
+  const acc = getCurrentAccount();
+  const id = Number(document.getElementById('edit-prod-id').value);
+  const name = document.getElementById('edit-prod-name').value.trim();
+  const price = Number(document.getElementById('edit-prod-price').value);
+  const qty = Number(document.getElementById('edit-prod-qty').value);
+
+  if (!name || price <= 0 || qty < 0) {
+    return alert("Veuillez saisir un nom, un prix et une quantité valides.");
+  }
+
+  const prod = acc.products.find(p => p.id === id);
+  if (prod) {
+    prod.name = name;
+    prod.price = price;
+    prod.qty = qty;
+  }
+
+  cancelEditProduct();
+  saveState();
+  refreshAll();
+  alert("Produit mis à jour avec succès !");
+}
+
+function cancelEditProduct() {
+  const panel = document.getElementById('edit-stock-panel');
+  if (panel) {
+    panel.classList.add('hidden');
+    document.getElementById('edit-prod-id').value = '';
+    document.getElementById('edit-prod-name').value = '';
+    document.getElementById('edit-prod-price').value = '';
+    document.getElementById('edit-prod-qty').value = '';
+  }
+}
+
 function deleteProduct(id) {
+  if (state.currentRole !== 'proprietaire' && state.currentRole !== 'superadmin') {
+    return alert("Seul le Propriétaire peut supprimer un produit du stock.");
+  }
+  if (!confirm("Voulez-vous vraiment supprimer ce produit du stock ?")) return;
+
   const acc = getCurrentAccount();
   acc.products = acc.products.filter(p => p.id !== id);
+  cancelEditProduct();
   saveState();
   refreshAll();
 }
 
+// ==========================================
+// GESTION DES PERTES (INVENTAIRE -> DÉDUIT DU STOCK & VENTES)
+// ==========================================
+function addStockLoss() {
+  const acc = getCurrentAccount();
+  const select = document.getElementById('loss-product-select');
+  const prodId = Number(select.value);
+  const qty = Number(document.getElementById('loss-qty').value);
+  const reason = document.getElementById('loss-reason').value.trim() || "Non précisé";
+
+  if (!prodId || qty <= 0) {
+    return alert("Veuillez choisir un produit et saisir une quantité valide.");
+  }
+
+  const prod = acc.products.find(p => p.id === prodId);
+  if (!prod) return alert("Produit introuvable.");
+  if (qty > prod.qty) {
+    return alert(`Stock insuffisant (${prod.qty} unités disponibles).`);
+  }
+
+  // Déduction automatique du stock
+  prod.qty -= qty;
+
+  // Enregistrement de la perte
+  acc.losses.unshift({
+    id: Date.now(),
+    date: new Date().toLocaleDateString('fr-FR'),
+    productId: prod.id,
+    name: prod.name,
+    unitPrice: prod.price,
+    qty: qty,
+    total: prod.price * qty,
+    reason: reason
+  });
+
+  document.getElementById('loss-qty').value = 1;
+  document.getElementById('loss-reason').value = '';
+  saveState();
+  refreshAll();
+  alert("Perte enregistrée, déduite du stock et soustraite du total des ventes.");
+}
+
+function deleteStockLoss(lossId) {
+  if (!confirm("Annuler cette perte et remettre la quantité en stock ?")) return;
+  const acc = getCurrentAccount();
+  const idx = acc.losses.findIndex(l => l.id === lossId);
+  if (idx === -1) return;
+
+  const loss = acc.losses[idx];
+  const prod = acc.products.find(p => p.id === loss.productId || p.name === loss.name);
+  if (prod) {
+    prod.qty += loss.qty;
+  }
+
+  acc.losses.splice(idx, 1);
+  saveState();
+  refreshAll();
+}
+
+// ==========================================
+// CAISSE & FACTURES
+// ==========================================
 function addToInvoice() {
   const acc = getCurrentAccount();
   const prodId = Number(document.getElementById('invoice-product-select').value);
@@ -169,13 +304,13 @@ function renderInvoice() {
     total += sub;
     return `<tr>
       <td>${item.name}</td>
-      <td>${item.price} FCFA</td>
+      <td>${item.price.toLocaleString('fr-FR')} FCFA</td>
       <td>${item.qty}</td>
-      <td>${sub} FCFA</td>
+      <td>${sub.toLocaleString('fr-FR')} FCFA</td>
       <td><button type="button" class="btn-danger" onclick="currentInvoice.splice(${idx},1);renderInvoice()">Retirer</button></td>
     </tr>`;
   }).join('');
-  document.getElementById('invoice-total').textContent = `${total} FCFA`;
+  document.getElementById('invoice-total').textContent = `${total.toLocaleString('fr-FR')} FCFA`;
 }
 
 function clearInvoice() {
@@ -227,34 +362,62 @@ function payDebt(idx) {
   refreshAll();
 }
 
+// ==========================================
+// ACTUALISATION GLOBALE DE L'INTERFACE
+// ==========================================
 function refreshAll() {
   const acc = getCurrentAccount();
+  const isOwner = state.currentRole === 'proprietaire' || state.currentRole === 'superadmin';
+
+  // 1. Listes déroulantes Caisse & Pertes
   const select = document.getElementById('invoice-product-select');
-  select.innerHTML = acc.products.map(p => `<option value="${p.id}" data-price="${p.price}">${p.name} (Stock: ${p.qty})</option>`).join('');
+  select.innerHTML = acc.products.map(p => `<option value="${p.id}" data-price="${p.price}">${p.name} (Stock: ${p.qty} - ${p.price} FCFA)</option>`).join('');
   select.onchange = () => {
     const opt = select.options[select.selectedIndex];
     document.getElementById('invoice-unit-price').value = opt ? opt.dataset.price : '';
   };
-  if (select.options.length > 0) select.onchange();
+  if (select.options.length > 0) {
+    select.onchange();
+  } else {
+    document.getElementById('invoice-unit-price').value = '';
+  }
 
+  const lossSelect = document.getElementById('loss-product-select');
+  if (lossSelect) {
+    lossSelect.innerHTML = '<option value="">-- Choisir un produit en stock --</option>' +
+      acc.products.map(p => `<option value="${p.id}">${p.name} (Dispo: ${p.qty} - ${p.price} FCFA)</option>`).join('');
+  }
+
+  // 2. Tableau du Stock
   let totalVal = 0, totalUnits = 0;
   document.getElementById('stock-table-body').innerHTML = acc.products.map(p => {
     const val = p.price * p.qty;
     totalVal += val;
     totalUnits += p.qty;
+    const actionsHtml = isOwner
+      ? `<button type="button" class="btn-secondary" onclick="editProduct(${p.id})">Modifier</button>
+         <button type="button" class="btn-danger" onclick="deleteProduct(${p.id})">Supprimer</button>`
+      : `<small style="color:#888;">Propriétaire uniquement</small>`;
+
     return `<tr>
       <td>${p.name}</td>
-      <td>${p.price} FCFA</td>
+      <td>${p.price.toLocaleString('fr-FR')} FCFA</td>
       <td>${p.qty}</td>
-      <td>${val} FCFA</td>
-      <td><button type="button" class="btn-danger" onclick="deleteProduct(${p.id})">Supprimer</button></td>
+      <td>${val.toLocaleString('fr-FR')} FCFA</td>
+      <td>${actionsHtml}</td>
     </tr>`;
   }).join('');
 
-  document.getElementById('kpi-stock-value').textContent = `${totalVal} FCFA`;
+  document.getElementById('kpi-stock-value').textContent = `${totalVal.toLocaleString('fr-FR')} FCFA`;
   document.getElementById('kpi-stock-units').textContent = `${totalUnits} articles`;
   document.getElementById('kpi-stock-refs').textContent = `${acc.products.length} produits`;
 
+  const footerUnits = document.getElementById('stock-footer-units');
+  const footerVal = document.getElementById('stock-footer-value');
+  if (footerUnits) footerUnits.textContent = totalUnits;
+  if (footerVal) footerVal.textContent = `${totalVal.toLocaleString('fr-FR')} FCFA`;
+
+  // 3. Tableau Inventaire Physique
   document.getElementById('inventory-table-body').innerHTML = acc.products.map(p => `
     <tr>
       <td>${p.name}</td>
@@ -264,28 +427,67 @@ function refreshAll() {
     </tr>
   `).join('');
 
-  let ca = 0, debtsTotal = 0;
+  // 4. Tableau Pertes & Calcul du Total Pertes
+  let totalLosses = 0;
+  const lossesBody = document.getElementById('losses-table-body');
+  if (lossesBody) {
+    if (acc.losses.length === 0) {
+      lossesBody.innerHTML = '<tr><td colspan="7">Aucune perte enregistrée.</td></tr>';
+    } else {
+      lossesBody.innerHTML = acc.losses.map(l => {
+        totalLosses += l.total;
+        return `<tr>
+          <td>${l.date}</td>
+          <td>${l.name}</td>
+          <td>${l.unitPrice.toLocaleString('fr-FR')} FCFA</td>
+          <td>${l.qty}</td>
+          <td style="color:#dc3545; font-weight:bold;">- ${l.total.toLocaleString('fr-FR')} FCFA</td>
+          <td>${l.reason}</td>
+          <td><button type="button" class="btn-secondary" onclick="deleteStockLoss(${l.id})">Annuler</button></td>
+        </tr>`;
+      }).join('');
+    }
+  }
+  const kpiLossesTotal = document.getElementById('kpi-losses-total');
+  if (kpiLossesTotal) kpiLossesTotal.textContent = `- ${totalLosses.toLocaleString('fr-FR')} FCFA`;
+
+  // 5. Tableau des Ventes & Déduction des Pertes
+  let grossCa = 0, debtsTotal = 0;
   document.getElementById('sales-table-body').innerHTML = acc.sales.map(s => {
-    ca += s.total;
+    grossCa += s.total;
     debtsTotal += s.remaining;
     return `<tr>
       <td>${s.date}</td><td>${s.ref}</td><td>${s.client}</td><td>${s.items}</td>
-      <td>${s.status} (${s.mode})</td><td>${s.total} FCFA</td><td>${s.role}</td>
+      <td>${s.status} (${s.mode})</td><td>${s.total.toLocaleString('fr-FR')} FCFA</td><td>${s.role}</td>
     </tr>`;
   }).join('');
 
+  const netCa = Math.max(0, grossCa - totalLosses);
+  const netPaid = Math.max(0, (grossCa - debtsTotal) - totalLosses);
+
+  const salesGrossEl = document.getElementById('sales-gross-total');
+  const salesDeductedEl = document.getElementById('sales-losses-deducted');
+  const salesNetEl = document.getElementById('sales-net-total');
+  if (salesGrossEl) salesGrossEl.textContent = `${grossCa.toLocaleString('fr-FR')} FCFA`;
+  if (salesDeductedEl) salesDeductedEl.textContent = `- ${totalLosses.toLocaleString('fr-FR')} FCFA`;
+  if (salesNetEl) salesNetEl.textContent = `${netCa.toLocaleString('fr-FR')} FCFA`;
+
+  // 6. Tableau des Dettes
   document.getElementById('debts-table-body').innerHTML = acc.sales.map((s, idx) => s.remaining > 0 ? `
     <tr>
       <td>${s.date}</td><td>${s.ref}</td><td>${s.client}</td><td>${s.items}</td>
-      <td>${s.total} FCFA</td><td>${s.remaining} FCFA</td>
+      <td>${s.total.toLocaleString('fr-FR')} FCFA</td><td>${s.remaining.toLocaleString('fr-FR')} FCFA</td>
       <td><button type="button" class="btn-primary" onclick="payDebt(${idx})">Solder</button></td>
     </tr>` : '').join('');
 
-  document.getElementById('kpi-debts-total').textContent = `${debtsTotal} FCFA`;
-  document.getElementById('bilan-ca').textContent = `${ca} FCFA`;
-  document.getElementById('bilan-paid').textContent = `${ca - debtsTotal} FCFA`;
-  document.getElementById('bilan-debts').textContent = `${debtsTotal} FCFA`;
+  document.getElementById('kpi-debts-total').textContent = `${debtsTotal.toLocaleString('fr-FR')} FCFA`;
 
+  // 7. Bilan Financier (avec pertes déduites)
+  document.getElementById('bilan-ca').textContent = `${netCa.toLocaleString('fr-FR')} FCFA`;
+  document.getElementById('bilan-paid').textContent = `${netPaid.toLocaleString('fr-FR')} FCFA`;
+  document.getElementById('bilan-debts').textContent = `${debtsTotal.toLocaleString('fr-FR')} FCFA`;
+
+  // 8. Super-Admin
   document.getElementById('admin-accounts-body').innerHTML = state.accounts.map(a => `
     <tr>
       <td>${a.name}</td><td>${a.email}</td>
