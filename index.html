@@ -182,6 +182,23 @@
           <div class="kpi-card"><span>Références produits</span><strong id="kpi-stock-refs">0 produits</strong></div>
         </div>
 
+        <!-- PANNEAU DE MODIFICATION DU STOCK (PROPRIÉTAIRE) -->
+        <div id="edit-stock-panel" class="hidden" style="margin: 15px 0; padding: 15px; border: 1px solid #f0ad4e; background-color: #fffdf5; border-radius: 8px;">
+          <p style="margin-top: 0; color: #856404;"><strong>Modifier le produit (Option Propriétaire)</strong></p>
+          <input type="hidden" id="edit-prod-id">
+          <div class="form-row">
+            <input type="text" id="edit-prod-name" placeholder="Nom du produit">
+            <input type="number" id="edit-prod-price" placeholder="Prix de vente (FCFA)">
+            <input type="number" id="edit-prod-qty" placeholder="Quantité en stock">
+            <button type="button" class="btn-primary" onclick="saveEditedProduct()">Enregistrer la modification</button>
+            <button type="button" class="btn-secondary" onclick="cancelEditProduct()">Annuler</button>
+          </div>
+        </div>
+
+        <p style="font-size: 0.9rem; color: #555;">
+          Mode <strong>Propriétaire</strong> : vous pouvez <strong>modifier</strong> ou <strong>supprimer</strong> n'importe quel produit dans le tableau ci-dessous.
+        </p>
+
         <div class="form-row">
           <input type="text" id="prod-name" placeholder="Nom du produit">
           <input type="number" id="prod-price" placeholder="Prix de vente (FCFA)">
@@ -200,6 +217,14 @@
             </tr>
           </thead>
           <tbody id="stock-table-body"></tbody>
+          <tfoot>
+            <tr style="font-weight: bold; background: #f8f9fa;">
+              <td colspan="2">TOTAL GÉNÉRAL EN STOCK (CHIFFRE D'AFFAIRES ESTIMÉ)</td>
+              <td id="stock-footer-units">0</td>
+              <td id="stock-footer-value">0 FCFA</td>
+              <td></td>
+            </tr>
+          </tfoot>
         </table>
       </section>
 
@@ -221,6 +246,47 @@
           </thead>
           <tbody id="inventory-table-body"></tbody>
         </table>
+
+        <!-- NOUVELLE RUBRIQUE : PERTES (DÉDUITES DU STOCK ET DU TOTAL VENTES) -->
+        <div style="margin-top: 30px; padding: 15px; border: 1px solid #f5c2c7; background-color: #fff5f5; border-radius: 8px;">
+          <div class="section-header" style="margin-bottom: 10px;">
+            <h4 style="color: #842029; margin: 0;">Rubrique Pertes (Casse, Péremption, Manquant)</h4>
+            <span style="font-size: 0.85rem; color: #842029; font-weight: bold;">Déduit automatiquement du Stock & du Total Ventes</span>
+          </div>
+
+          <div class="form-row">
+            <select id="loss-product-select">
+              <option value="">-- Choisir un produit en stock --</option>
+            </select>
+            <input type="number" id="loss-qty" min="1" value="1" placeholder="Quantité perdue">
+            <input type="text" id="loss-reason" placeholder="Motif (Ex: Casse, Périmé...)">
+            <button type="button" class="btn-danger" onclick="addStockLoss()">Valider la perte</button>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Produit</th>
+                <th>Prix Unitaire</th>
+                <th>Quantité Perdue</th>
+                <th>Valeur Déduite (FCFA)</th>
+                <th>Motif</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="losses-table-body">
+              <tr><td colspan="7">Aucune perte enregistrée.</td></tr>
+            </tbody>
+            <tfoot>
+              <tr style="font-weight: bold; background-color: #f8d7da; color: #842029;">
+                <td colspan="4" style="text-align: right;">TOTAL PERTES DÉDUITES DES VENTES :</td>
+                <td id="kpi-losses-total">0 FCFA</td>
+                <td colspan="2"></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
       </section>
 
       <!-- SECTION VENTES -->
@@ -229,6 +295,14 @@
           <h4>Historique des Ventes & Factures</h4>
           <button type="button" class="btn-secondary" onclick="window.print()">PDF Ventes</button>
         </div>
+
+        <!-- RÉCAPITULATIF AVEC DÉDUCTION DES PERTES -->
+        <div class="kpi-grid" style="margin-bottom: 15px;">
+          <div class="kpi-card"><span>Total Ventes Brut</span><strong id="sales-gross-total">0 FCFA</strong></div>
+          <div class="kpi-card" style="border-left: 4px solid #dc3545;"><span>Pertes Inventaire Déduites</span><strong id="sales-losses-deducted" style="color: #dc3545;">- 0 FCFA</strong></div>
+          <div class="kpi-card" style="border-left: 4px solid #198754;"><span>Total Ventes Net (Après Pertes)</span><strong id="sales-net-total" style="color: #198754;">0 FCFA</strong></div>
+        </div>
+
         <table>
           <thead>
             <tr>
@@ -278,7 +352,7 @@
           <button type="button" class="btn-secondary" onclick="window.print()">PDF Bilan</button>
         </div>
         <div class="kpi-grid">
-          <div class="kpi-card"><span>Chiffre d'affaires réalisé</span><strong id="bilan-ca">0 FCFA</strong></div>
+          <div class="kpi-card"><span>Chiffre d'affaires réalisé (Net après pertes)</span><strong id="bilan-ca">0 FCFA</strong></div>
           <div class="kpi-card"><span>Encaissements réels (Payés)</span><strong id="bilan-paid">0 FCFA</strong></div>
           <div class="kpi-card"><span>Dettes clients restantes</span><strong id="bilan-debts">0 FCFA</strong></div>
         </div>
@@ -310,5 +384,155 @@
   </div>
 
   <script src="script.js"></script>
+
+  <!-- SCRIPT COMPLÉMENTAIRE POUR LA GESTION DES PERTES -->
+  <script>
+    (function() {
+      const LOSSES_KEY = 'metaa_stock_losses_v1';
+
+      function getLosses() {
+        try {
+          return JSON.parse(localStorage.getItem(LOSSES_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveLosses(list) {
+        localStorage.setItem(LOSSES_KEY, JSON.stringify(list));
+      }
+
+      window.syncLossProducts = function() {
+        const lossSelect = document.getElementById('loss-product-select');
+        const invoiceSelect = document.getElementById('invoice-product-select');
+        if (!lossSelect || !invoiceSelect) return;
+
+        const currentVal = lossSelect.value;
+        lossSelect.innerHTML = '<option value="">-- Choisir un produit en stock --</option>';
+
+        Array.from(invoiceSelect.options).forEach(opt => {
+          if (opt.value !== '') {
+            const clone = opt.cloneNode(true);
+            lossSelect.appendChild(clone);
+          }
+        });
+        lossSelect.value = currentVal;
+      };
+
+      window.addStockLoss = function() {
+        const select = document.getElementById('loss-product-select');
+        const qtyInput = document.getElementById('loss-qty');
+        const reasonInput = document.getElementById('loss-reason');
+
+        const selectedOption = select.options[select.selectedIndex];
+        const qty = parseInt(qtyInput.value, 10);
+        const reason = reasonInput.value.trim() || 'Non précisé';
+
+        if (!select.value || isNaN(qty) || qty <= 0) {
+          alert('Veuillez choisir un produit et saisir une quantité valide.');
+          return;
+        }
+
+        // Extraction du nom et du prix depuis le libellé ou les attributs data
+        const label = selectedOption.textContent;
+        const priceMatch = label.match(/(\d[\d\s]*)\s*FCFA/i);
+        const unitPrice = priceMatch ? parseInt(priceMatch[1].replace(/\s+/g, ''), 10) : 0;
+        const prodName = label.split('(')[0].split('-')[0].trim();
+
+        const losses = getLosses();
+        losses.push({
+          id: Date.now(),
+          date: new Date().toLocaleDateString('fr-FR'),
+          productId: select.value,
+          name: prodName,
+          unitPrice: unitPrice,
+          qty: qty,
+          total: unitPrice * qty,
+          reason: reason
+        });
+
+        saveLosses(losses);
+        qtyInput.value = 1;
+        reasonInput.value = '';
+        renderLossesAndUpdateTotals();
+      };
+
+      window.deleteStockLoss = function(id) {
+        if (!confirm('Annuler cette perte ?')) return;
+        const losses = getLosses().filter(item => item.id !== id);
+        saveLosses(losses);
+        renderLossesAndUpdateTotals();
+      };
+
+      window.renderLossesAndUpdateTotals = function() {
+        const tbody = document.getElementById('losses-table-body');
+        const totalEl = document.getElementById('kpi-losses-total');
+        const losses = getLosses();
+
+        let totalLosses = 0;
+        if (tbody) {
+          if (losses.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="7">Aucune perte enregistrée.</td></tr>';
+          } else {
+            tbody.innerHTML = losses.map(l => {
+              totalLosses += l.total;
+              return `
+                <tr>
+                  <td>${l.date}</td>
+                  <td>${l.name}</td>
+                  <td>${l.unitPrice.toLocaleString('fr-FR')} FCFA</td>
+                  <td>${l.qty}</td>
+                  <td style="color:#dc3545; font-weight:bold;">- ${l.total.toLocaleString('fr-FR')} FCFA</td>
+                  <td>${l.reason}</td>
+                  <td><button type="button" class="btn-secondary" onclick="deleteStockLoss(${l.id})">Supprimer</button></td>
+                </tr>
+              `;
+            }).join('');
+          }
+        }
+
+        if (totalEl) {
+          totalEl.textContent = `- ${totalLosses.toLocaleString('fr-FR')} FCFA`;
+        }
+
+        // Recalcul automatique du Total Ventes Brut et Net
+        const salesRows = document.querySelectorAll('#sales-table-body tr');
+        let grossSales = 0;
+        salesRows.forEach(row => {
+          const cells = row.querySelectorAll('td');
+          if (cells.length >= 6) {
+            const val = parseInt(cells[5].textContent.replace(/[^\d]/g, ''), 10);
+            if (!isNaN(val)) grossSales += val;
+          }
+        });
+
+        const netSales = Math.max(0, grossSales - totalLosses);
+        const grossEl = document.getElementById('sales-gross-total');
+        const deductedEl = document.getElementById('sales-losses-deducted');
+        const netEl = document.getElementById('sales-net-total');
+
+        if (grossEl) grossEl.textContent = `${grossSales.toLocaleString('fr-FR')} FCFA`;
+        if (deductedEl) deductedEl.textContent = `- ${totalLosses.toLocaleString('fr-FR')} FCFA`;
+        if (netEl) netEl.textContent = `${netSales.toLocaleString('fr-FR')} FCFA`;
+      };
+
+      // Synchronisation automatique lors de la navigation ou du chargement
+      document.addEventListener('DOMContentLoaded', () => {
+        setTimeout(() => {
+          syncLossProducts();
+          renderLossesAndUpdateTotals();
+        }, 400);
+      });
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setTimeout(() => {
+            syncLossProducts();
+            renderLossesAndUpdateTotals();
+          }, 150);
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
