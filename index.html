@@ -309,7 +309,7 @@
     </div>
 
     <!-- Formulaire Connexion -->
-    <form id="login-form" onsubmit="handleLogin(event)">
+    <div id="login-form">
       <div class="demo-info">
         Compte démo : <strong>metaa.gestion@gmail.com</strong><br>
         PINs : Caissière <strong>1111</strong> | Superviseur <strong>2222</strong> | Propriétaire <strong>2410</strong>
@@ -317,7 +317,7 @@
 
       <div class="form-group">
         <label for="login-email">Adresse Email du compte établissement (ou Identifiant Super-Admin)</label>
-        <input type="text" id="login-email" placeholder="ex: metaa.gestion@gmail.com" required>
+        <input type="text" id="login-email" value="metaa.gestion@gmail.com" placeholder="ex: metaa.gestion@gmail.com">
       </div>
 
       <div class="form-group">
@@ -325,49 +325,49 @@
         <select id="login-role">
           <option value="caissiere">Caissière / Gérant (Caisse, Factures, Ventes & Dettes)</option>
           <option value="superviseur">Superviseur (Caisse, Stock, Inventaire, Ventes & Dettes)</option>
-          <option value="proprietaire">Propriétaire (Accès complet commerce + Stock + Bilan)</option>
+          <option value="proprietaire" selected>Propriétaire (Accès complet commerce + Stock + Bilan)</option>
           <option value="superadmin">Super-Admin (Gestion totale plateforme)</option>
         </select>
       </div>
 
       <div class="form-group">
         <label for="login-pin">Code PIN ou mot de passe du profil sélectionné</label>
-        <input type="password" id="login-pin" placeholder="Entrez votre PIN ou mot de passe" required>
+        <input type="password" id="login-pin" placeholder="Entrez votre PIN ou mot de passe">
       </div>
 
-      <button type="submit" id="login-submit-btn" class="btn-primary" style="width:100%;">Ouvrir la session META'A</button>
-    </form>
+      <button type="button" id="login-submit-btn" class="btn-primary" style="width:100%;" onclick="handleLogin()">Ouvrir la session META'A</button>
+    </div>
 
     <!-- Formulaire Création de compte -->
-    <form id="register-form" class="hidden" onsubmit="handleRegister(event)">
+    <div id="register-form" class="hidden">
       <div class="form-group">
         <label for="reg-shop">Nom de l'établissement / Boutique</label>
-        <input type="text" id="reg-shop" placeholder="Ex: Boutique META'A" required>
+        <input type="text" id="reg-shop" placeholder="Ex: Boutique META'A">
       </div>
 
       <div class="form-group">
         <label for="reg-email">Adresse Email principale du compte (partagée par l'équipe)</label>
-        <input type="email" id="reg-email" placeholder="etablissement@gmail.com" required>
+        <input type="email" id="reg-email" placeholder="etablissement@gmail.com">
       </div>
 
       <p style="font-weight:600; margin: 12px 0 8px;">Définir les 3 Codes PIN d'accès sur ce même compte mail :</p>
       <div class="form-grid">
         <div class="form-group">
           <label for="reg-pin-caissiere">PIN Caissière / Gérant</label>
-          <input type="text" id="reg-pin-caissiere" value="1111" required>
+          <input type="text" id="reg-pin-caissiere" value="1111">
         </div>
         <div class="form-group">
           <label for="reg-pin-superviseur">PIN Superviseur</label>
-          <input type="text" id="reg-pin-superviseur" value="2222" required>
+          <input type="text" id="reg-pin-superviseur" value="2222">
         </div>
         <div class="form-group">
           <label for="reg-pin-proprietaire">PIN Propriétaire</label>
-          <input type="text" id="reg-pin-proprietaire" value="2410" required>
+          <input type="text" id="reg-pin-proprietaire" value="2410">
         </div>
       </div>
 
-      <button type="submit" class="btn-gold" style="width:100%;">Créer le compte mail et activer les 3 accès</button>
-    </form>
+      <button type="button" class="btn-gold" style="width:100%;" onclick="handleRegister()">Créer le compte mail et activer les 3 accès</button>
+    </div>
   </div>
 
   <!-- ==================== APPLICATION CONNECTÉE ==================== -->
@@ -866,7 +866,6 @@
   </div>
 </div>
 
-<!-- SDK Firebase Firestore -->
 <script src="https://gstatic.com"></script>
 <script src="https://gstatic.com"></script>
 
@@ -919,7 +918,7 @@
 
   const SUPERADMIN_ID = "MEGNEXAVIER";
   const SUPERADMIN_PASS = "deputedepute";
-  const STORAGE_KEY = "metaa_gestion_db_v5";
+  const STORAGE_KEY = "metaa_gestion_db_v6";
 
   const MONTH_NAMES = [
     "Janvier", "Février", "Mars", "Avril", "Mai", "Juin",
@@ -955,7 +954,6 @@
 
   function saveDB() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
-
     if (isCloudEnabled && currentSession && !currentSession.isSuperAdmin) {
       const email = currentSession.email;
       const accountData = db.accounts[email];
@@ -963,12 +961,8 @@
         const syncEl = document.getElementById("sync-indicator");
         if (syncEl) syncEl.textContent = "Synchronisation...";
         firestoreDB.collection("metaa_accounts").doc(email).set(accountData, { merge: true })
-          .then(function() {
-            if (syncEl) syncEl.textContent = "Synchronisé";
-          })
-          .catch(function() {
-            if (syncEl) syncEl.textContent = "En attente réseau";
-          });
+          .then(function() { if (syncEl) syncEl.textContent = "Synchronisé"; })
+          .catch(function() { if (syncEl) syncEl.textContent = "En attente réseau"; });
       }
     }
   }
@@ -976,7 +970,6 @@
   function startRealtimeSync(email) {
     stopRealtimeSync();
     if (!isCloudEnabled) return;
-
     if (currentSession.isSuperAdmin) {
       unsubscribeAllAccountsListener = firestoreDB.collection("metaa_accounts").onSnapshot(function(snapshot) {
         snapshot.forEach(function(doc) {
@@ -987,7 +980,6 @@
       });
       return;
     }
-
     unsubscribeAccountListener = firestoreDB.collection("metaa_accounts").doc(email).onSnapshot(function(doc) {
       if (doc.exists && currentSession) {
         const remoteData = normalizeAccount(doc.data(), email);
@@ -1006,14 +998,8 @@
   }
 
   function stopRealtimeSync() {
-    if (unsubscribeAccountListener) {
-      unsubscribeAccountListener();
-      unsubscribeAccountListener = null;
-    }
-    if (unsubscribeAllAccountsListener) {
-      unsubscribeAllAccountsListener();
-      unsubscribeAllAccountsListener = null;
-    }
+    if (unsubscribeAccountListener) { unsubscribeAccountListener(); unsubscribeAccountListener = null; }
+    if (unsubscribeAllAccountsListener) { unsubscribeAllAccountsListener(); unsubscribeAllAccountsListener = null; }
   }
 
   function normalizeAccount(data, email) {
@@ -1057,9 +1043,7 @@
 
   function printPDF() {
     const account = getActiveAccount();
-    document.getElementById("pdf-shop-name").textContent = currentSession.isSuperAdmin
-      ? "META'A — Administration Globale"
-      : account.shop;
+    document.getElementById("pdf-shop-name").textContent = currentSession.isSuperAdmin ? "META'A — Administration Globale" : account.shop;
     document.getElementById("pdf-print-date").textContent = new Date().toLocaleString("fr-FR");
     document.getElementById("pdf-print-role").textContent = currentSession.role.toUpperCase();
     document.getElementById("pdf-print-email").textContent = currentSession.email;
@@ -1115,14 +1099,17 @@
     }
   }
 
-  function handleRegister(e) {
-    e.preventDefault();
+  function handleRegister() {
     const shop = document.getElementById("reg-shop").value.trim();
     const email = document.getElementById("reg-email").value.trim().toLowerCase();
     const p1 = document.getElementById("reg-pin-caissiere").value.trim();
     const p2 = document.getElementById("reg-pin-superviseur").value.trim();
     const p3 = document.getElementById("reg-pin-proprietaire").value.trim();
 
+    if (!shop || !email || !p1 || !p2 || !p3) {
+      alert("Veuillez remplir tous les champs.");
+      return;
+    }
     if (db.accounts[email]) {
       alert("Ce compte email existe déjà.");
       return;
@@ -1151,12 +1138,16 @@
     switchAuthTab("login");
   }
 
-  function handleLogin(e) {
-    e.preventDefault();
+  function handleLogin() {
     try {
       const identifier = document.getElementById("login-email").value.trim();
       const role = document.getElementById("login-role").value;
       const pin = document.getElementById("login-pin").value.trim();
+
+      if (!identifier || !pin) {
+        alert("Veuillez renseigner l'adresse email et le code PIN.");
+        return;
+      }
 
       if (role === "superadmin") {
         if (identifier.toUpperCase() === SUPERADMIN_ID && pin === SUPERADMIN_PASS) {
@@ -1417,5 +1408,4 @@
     refreshAllUI();
   }
 
-  function updateInvDiff(index, theoretical, physicalVal) {
-    const physical = parse
+  function update
