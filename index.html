@@ -55,12 +55,11 @@
     .brand h1 { margin: 0; font-size: 1.35rem; letter-spacing: 0.5px; }
     .brand p { margin: 0; font-size: 0.85rem; opacity: 0.92; }
     .status-badge {
-      background: rgba(255,255,255,0.18);
+      background: #10b981;
+      color: #064e3b;
       padding: 6px 14px; border-radius: 20px; font-size: 0.84rem;
-      font-weight: 600;
+      font-weight: 700;
     }
-    .status-cloud-ok { background: #10b981; color: #064e3b; }
-    .status-cloud-local { background: var(--gold); color: #fff; }
 
     .pdf-print-header { display: none; }
 
@@ -100,9 +99,8 @@
       font-weight: 600;
       cursor: pointer;
       font-size: 0.92rem;
-      transition: opacity 0.2s;
     }
-    button:hover { opacity: 0.9; }
+    button:active { opacity: 0.85; }
     .btn-primary { background: var(--emerald); color: #fff; }
     .btn-gold { background: var(--gold); color: #fff; }
     .btn-secondary { background: #e5e7eb; color: #1f2937; }
@@ -247,18 +245,10 @@
         padding-bottom: 12px;
         margin-bottom: 18px;
       }
-      .pdf-print-left {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-      }
+      .pdf-print-left { display: flex; align-items: center; gap: 14px; }
       .pdf-print-left img {
-        width: 60px;
-        height: 60px;
-        object-fit: contain;
-        border: 1px solid var(--gold);
-        border-radius: 8px;
-        padding: 2px;
+        width: 60px; height: 60px; object-fit: contain;
+        border: 1px solid var(--gold); border-radius: 8px; padding: 2px;
       }
       .pdf-print-left h2 { margin: 0; font-size: 1.35rem; color: var(--emerald-dark); }
       .pdf-print-left p { margin: 2px 0 0; font-size: 0.85rem; color: #4b5563; }
@@ -291,7 +281,7 @@
       <p>Gestion Commerciale & Caisse</p>
     </div>
   </div>
-  <div class="status-badge status-cloud-local" id="network-status">Prêt</div>
+  <div class="status-badge" id="network-status">Chargement...</div>
 </header>
 
 <div class="container">
@@ -332,7 +322,7 @@
 
       <div class="form-group">
         <label for="login-pin">Code PIN ou mot de passe du profil sélectionné</label>
-        <input type="password" id="login-pin" placeholder="Entrez votre PIN ou mot de passe">
+        <input type="password" id="login-pin" placeholder="Entrez votre PIN (ex: 2410)">
       </div>
 
       <button type="button" id="login-submit-btn" class="btn-primary" style="width:100%;" onclick="handleLogin()">Ouvrir la session META'A</button>
@@ -393,7 +383,6 @@
     <div class="session-bar">
       <div>
         <strong id="session-shop-name">META'A</strong> — Profil : <span id="session-role-label" style="font-weight:700; color:var(--emerald-dark);"></span>
-        <span id="sync-indicator" style="font-size:0.8rem; margin-left:8px; color:#047857;"></span>
       </div>
       <div class="btn-group" style="margin-top:0;" id="quick-switch-group">
         <button type="button" class="btn-secondary btn-sm" onclick="quickSwitchRole('caissiere')">Basculer : Caissière</button>
@@ -866,59 +855,10 @@
   </div>
 </div>
 
-<script src="https://gstatic.com"></script>
-<script src="https://gstatic.com"></script>
-
 <script>
-  const firebaseConfig = {
-    apiKey: "VOTRE_API_KEY",
-    authDomain: "VOTRE_firebaseapp.com",
-    projectId: "VOTRE_PROJET",
-    storageBucket: "VOTRE_appspot.com",
-    messagingSenderId: "VOTRE_SENDER_ID",
-    appId: "VOTRE_APP_ID"
-  };
-
-  let firestoreDB = null;
-  let isCloudEnabled = false;
-  let unsubscribeAccountListener = null;
-  let unsubscribeAllAccountsListener = null;
-
-  function initFirebaseCloud() {
-    const statusBadge = document.getElementById("network-status");
-    try {
-      if (firebaseConfig.apiKey && firebaseConfig.apiKey !== "VOTRE_API_KEY" && typeof firebase !== "undefined") {
-        firebase.initializeApp(firebaseConfig);
-        firestoreDB = firebase.firestore();
-        firestoreDB.enablePersistence({ synchronizeTabs: true }).catch(function() {});
-        isCloudEnabled = true;
-        statusBadge.textContent = "Cloud Temps Réel Actif";
-        statusBadge.className = "status-badge status-cloud-ok";
-        seedDemoAccountInCloud();
-      } else {
-        statusBadge.textContent = "Mode Local Actif";
-        statusBadge.className = "status-badge status-cloud-local";
-      }
-    } catch (err) {
-      statusBadge.textContent = "Mode Local Hors-Ligne";
-      statusBadge.className = "status-badge status-cloud-local";
-    }
-  }
-
-  function seedDemoAccountInCloud() {
-    if (!isCloudEnabled) return;
-    const demoEmail = "metaa.gestion@gmail.com";
-    const docRef = firestoreDB.collection("metaa_accounts").doc(demoEmail);
-    docRef.get().then(function(snap) {
-      if (!snap.exists) {
-        docRef.set(db.accounts[demoEmail]);
-      }
-    }).catch(function() {});
-  }
-
   const SUPERADMIN_ID = "MEGNEXAVIER";
   const SUPERADMIN_PASS = "deputedepute";
-  const STORAGE_KEY = "metaa_gestion_db_v6";
+  const STORAGE_KEY = "metaa_gestion_db_v7";
 
   const MONTH_NAMES = [
     "Janvier", "Février", "Mars", "Avril", "Mai", "Juin",
@@ -954,52 +894,6 @@
 
   function saveDB() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
-    if (isCloudEnabled && currentSession && !currentSession.isSuperAdmin) {
-      const email = currentSession.email;
-      const accountData = db.accounts[email];
-      if (accountData) {
-        const syncEl = document.getElementById("sync-indicator");
-        if (syncEl) syncEl.textContent = "Synchronisation...";
-        firestoreDB.collection("metaa_accounts").doc(email).set(accountData, { merge: true })
-          .then(function() { if (syncEl) syncEl.textContent = "Synchronisé"; })
-          .catch(function() { if (syncEl) syncEl.textContent = "En attente réseau"; });
-      }
-    }
-  }
-
-  function startRealtimeSync(email) {
-    stopRealtimeSync();
-    if (!isCloudEnabled) return;
-    if (currentSession.isSuperAdmin) {
-      unsubscribeAllAccountsListener = firestoreDB.collection("metaa_accounts").onSnapshot(function(snapshot) {
-        snapshot.forEach(function(doc) {
-          db.accounts[doc.id] = normalizeAccount(doc.data(), doc.id);
-        });
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
-        if (currentSession) refreshAllUI();
-      });
-      return;
-    }
-    unsubscribeAccountListener = firestoreDB.collection("metaa_accounts").doc(email).onSnapshot(function(doc) {
-      if (doc.exists && currentSession) {
-        const remoteData = normalizeAccount(doc.data(), email);
-        if (remoteData.status === "bloque") {
-          alert("L'accès à ce compte établissement a été suspendu par l'administrateur.");
-          logout();
-          return;
-        }
-        db.accounts[email] = remoteData;
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
-        const syncEl = document.getElementById("sync-indicator");
-        if (syncEl) syncEl.textContent = "Temps réel actif";
-        refreshAllUI();
-      }
-    });
-  }
-
-  function stopRealtimeSync() {
-    if (unsubscribeAccountListener) { unsubscribeAccountListener(); unsubscribeAccountListener = null; }
-    if (unsubscribeAllAccountsListener) { unsubscribeAllAccountsListener(); unsubscribeAllAccountsListener = null; }
   }
 
   function normalizeAccount(data, email) {
@@ -1115,7 +1009,7 @@
       return;
     }
 
-    const newAccount = {
+    db.accounts[email] = {
       shop: shop,
       email: email,
       pins: { caissiere: p1, superviseur: p2, proprietaire: p3 },
@@ -1125,13 +1019,7 @@
       debts: [],
       losses: []
     };
-
-    db.accounts[email] = newAccount;
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
-
-    if (isCloudEnabled) {
-      firestoreDB.collection("metaa_accounts").doc(email).set(newAccount).catch(function() {});
-    }
+    saveDB();
 
     alert("Compte créé avec succès ! Vous pouvez maintenant vous connecter.");
     document.getElementById("login-email").value = email;
@@ -1139,56 +1027,26 @@
   }
 
   function handleLogin() {
-    try {
-      const identifier = document.getElementById("login-email").value.trim();
-      const role = document.getElementById("login-role").value;
-      const pin = document.getElementById("login-pin").value.trim();
+    const identifier = document.getElementById("login-email").value.trim();
+    const role = document.getElementById("login-role").value;
+    const pin = document.getElementById("login-pin").value.trim();
 
-      if (!identifier || !pin) {
-        alert("Veuillez renseigner l'adresse email et le code PIN.");
-        return;
-      }
-
-      if (role === "superadmin") {
-        if (identifier.toUpperCase() === SUPERADMIN_ID && pin === SUPERADMIN_PASS) {
-          currentSession = { email: "metaa.gestion@gmail.com", role: "superadmin", isSuperAdmin: true };
-          openApp();
-        } else {
-          alert("Identifiant ou mot de passe Super-Admin incorrect.");
-        }
-        return;
-      }
-
-      const email = identifier.toLowerCase();
-
-      if (isCloudEnabled) {
-        const submitBtn = document.getElementById("login-submit-btn");
-        submitBtn.disabled = true;
-        submitBtn.textContent = "Connexion...";
-        firestoreDB.collection("metaa_accounts").doc(email).get()
-          .then(function(docSnap) {
-            if (docSnap.exists) {
-              db.accounts[email] = normalizeAccount(docSnap.data(), email);
-              localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
-            }
-            verifyAndOpenLocal(email, role, pin);
-          })
-          .catch(function() {
-            verifyAndOpenLocal(email, role, pin);
-          })
-          .finally(function() {
-            submitBtn.disabled = false;
-            submitBtn.textContent = "Ouvrir la session META'A";
-          });
-      } else {
-        verifyAndOpenLocal(email, role, pin);
-      }
-    } catch (err) {
-      alert("Erreur de connexion : " + err.message);
+    if (!identifier || !pin) {
+      alert("Veuillez renseigner l'adresse email et le code PIN.");
+      return;
     }
-  }
 
-  function verifyAndOpenLocal(email, role, pin) {
+    if (role === "superadmin") {
+      if (identifier.toUpperCase() === SUPERADMIN_ID && pin === SUPERADMIN_PASS) {
+        currentSession = { email: "metaa.gestion@gmail.com", role: "superadmin", isSuperAdmin: true };
+        openApp();
+      } else {
+        alert("Identifiant ou mot de passe Super-Admin incorrect.");
+      }
+      return;
+    }
+
+    const email = identifier.toLowerCase();
     const account = db.accounts[email];
     if (!account) {
       alert("Aucun établissement trouvé avec cette adresse email (" + email + ").");
@@ -1222,7 +1080,6 @@
   }
 
   function logout() {
-    stopRealtimeSync();
     currentSession = null;
     cart = [];
     document.getElementById("login-pin").value = "";
@@ -1236,7 +1093,6 @@
     initBilanSelectors();
     applyPermissions();
     refreshAllUI();
-    startRealtimeSync(currentSession.email);
   }
 
   function applyPermissions() {
@@ -1406,3 +1262,148 @@
     acc.losses.splice(lossIndex, 1);
     saveDB();
     refreshAllUI();
+  }
+
+  function updateInvDiff(index, theoretical, physicalVal) {
+    const physical = Number(physicalVal) || 0;
+    const diff = physical - theoretical;
+    const cell = document.getElementById("inv-diff-" + index);
+    cell.textContent = diff > 0 ? "+" + diff : diff;
+    cell.style.color = diff === 0 ? "inherit" : "var(--danger)";
+    cell.style.fontWeight = diff === 0 ? "normal" : "700";
+  }
+
+  function fillProductPrice() {
+    const idx = document.getElementById("pos-product").value;
+    const acc = getActiveAccount();
+    if (idx !== "" && acc.stock[idx]) {
+      document.getElementById("pos-price").value = acc.stock[idx].price;
+    }
+  }
+
+  function toggleDebtFields() {
+    const status = document.getElementById("pos-status").value;
+    document.getElementById("payment-mode-group").style.display = status === "dette" ? "none" : "flex";
+  }
+
+  function addToCart() {
+    const idx = document.getElementById("pos-product").value;
+    const price = parseFloat(document.getElementById("pos-price").value);
+    const qty = parseInt(document.getElementById("pos-qty").value, 10);
+    const acc = getActiveAccount();
+
+    if (idx === "" || !acc.stock[idx]) {
+      alert("Sélectionnez un produit du stock.");
+      return;
+    }
+    const prod = acc.stock[idx];
+    if (isNaN(price) || price < 0 || isNaN(qty) || qty < 1) {
+      alert("Prix ou quantité invalide.");
+      return;
+    }
+    if (qty > prod.qty) {
+      alert("Stock insuffisant (" + prod.qty + " disponibles).");
+      return;
+    }
+
+    cart.push({ stockIndex: parseInt(idx, 10), name: prod.name, price: price, qty: qty, subtotal: price * qty });
+    document.getElementById("pos-qty").value = 1;
+    renderCart();
+  }
+
+  function removeFromCart(i) {
+    cart.splice(i, 1);
+    renderCart();
+  }
+
+  function clearCart() {
+    cart = [];
+    renderCart();
+  }
+
+  function renderCart() {
+    const tbody = document.getElementById("cart-tbody");
+    if (cart.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="5" class="empty-msg">Aucun produit ajouté à la facture en cours.</td></tr>';
+      document.getElementById("cart-total").textContent = "0 FCFA";
+      return;
+    }
+    let total = 0;
+    tbody.innerHTML = cart.map(function(item, i) {
+      total += item.subtotal;
+      return '<tr>' +
+        '<td>' + item.name + '</td>' +
+        '<td>' + formatFCFA(item.price) + '</td>' +
+        '<td>' + item.qty + '</td>' +
+        '<td>' + formatFCFA(item.subtotal) + '</td>' +
+        '<td class="no-print"><button type="button" class="btn-danger btn-sm" onclick="removeFromCart(' + i + ')">Retirer</button></td>' +
+      '</tr>';
+    }).join("");
+    document.getElementById("cart-total").textContent = formatFCFA(total);
+  }
+
+  function validateInvoice() {
+    if (cart.length === 0) {
+      alert("Ajoutez au moins un produit à la facture.");
+      return;
+    }
+    const status = document.getElementById("pos-status").value;
+    const mode = document.getElementById("pos-mode").value;
+    const client = document.getElementById("pos-client").value.trim() || "Client Comptoir";
+
+    if (status === "dette" && !document.getElementById("pos-client").value.trim()) {
+      alert("Le nom du client est obligatoire pour une facture en dette.");
+      return;
+    }
+
+    const acc = getActiveAccount();
+    let total = 0;
+    const details = cart.map(function(item) {
+      total += item.subtotal;
+      if (acc.stock[item.stockIndex]) {
+        acc.stock[item.stockIndex].qty = Math.max(0, acc.stock[item.stockIndex].qty - item.qty);
+      }
+      return item.name + " (x" + item.qty + ")";
+    }).join(", ");
+
+    const now = new Date();
+    const ref = "FAC-" + Date.now().toString().slice(-6);
+    const date = now.toLocaleDateString("fr-FR");
+
+    acc.sales.unshift({
+      date: date,
+      isoDate: now.toISOString(),
+      ref: ref,
+      client: client,
+      details: details,
+      statusText: status === "paye" ? "Payé (" + mode + ")" : "En Dette",
+      isPaid: status === "paye",
+      total: total,
+      profile: currentSession.role
+    });
+
+    if (status === "dette") {
+      acc.debts.unshift({
+        date: date,
+        ref: ref,
+        client: client,
+        details: details,
+        initial: total,
+        remaining: total
+      });
+    }
+
+    saveDB();
+    clearCart();
+    document.getElementById("pos-client").value = "";
+    alert("Facture " + ref + " enregistrée !");
+    refreshAllUI();
+  }
+
+  function settleDebt(index) {
+    const acc = getActiveAccount();
+    const debt = acc.debts[index];
+    const amount = parseFloat(prompt("Montant versé par " + debt.client + " (Reste : " + debt.remaining + " FCFA) :", debt.remaining));
+    if (isNaN(amount) || amount <= 0) return;
+
+    debt.remaining = Math.max(0, debt.remaining
