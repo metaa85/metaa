@@ -1405,4 +1405,17 @@
   }
 
   function cancelProductLoss(lossIndex) {
-    if (!confirm("Ann
+    if (!confirm("Annuler cette perte et remettre la quantité en stock ?")) return;
+    const acc = getActiveAccount();
+    const loss = acc.losses[lossIndex];
+    const prod = acc.stock.find(function(p) { return p.name === loss.productName; });
+    if (prod) {
+      prod.qty += loss.qty;
+    }
+    acc.losses.splice(lossIndex, 1);
+    saveDB();
+    refreshAllUI();
+  }
+
+  function updateInvDiff(index, theoretical, physicalVal) {
+    const physical = parse
