@@ -20,251 +20,85 @@
       --text: #1f2937;
       --border: #d1d5db;
     }
-
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; }
     .hidden { display: none !important; }
-
     header.app-header {
       background: linear-gradient(135deg, var(--emerald-dark), var(--emerald));
-      color: #fff;
-      padding: 14px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 4px solid var(--gold);
-      flex-wrap: wrap;
-      gap: 10px;
+      color: #fff; padding: 14px 24px; display: flex; justify-content: space-between;
+      align-items: center; border-bottom: 4px solid var(--gold); flex-wrap: wrap; gap: 10px;
     }
     .brand { display: flex; align-items: center; gap: 14px; }
     .brand-logo-wrap {
-      width: 48px; height: 48px; border-radius: 10px;
-      background: #ffffff;
-      border: 2px solid var(--gold);
-      overflow: hidden;
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
+      width: 48px; height: 48px; border-radius: 10px; background: #fff;
+      border: 2px solid var(--gold); overflow: hidden; display: flex;
+      align-items: center; justify-content: center; flex-shrink: 0;
     }
     .brand-logo-wrap img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .brand-logo-fallback {
-      width: 100%; height: 100%;
-      background: var(--gold); color: var(--emerald-dark);
-      font-weight: 800; font-size: 22px;
-      display: flex; align-items: center; justify-content: center;
+      width: 100%; height: 100%; background: var(--gold); color: var(--emerald-dark);
+      font-weight: 800; font-size: 22px; display: flex; align-items: center; justify-content: center;
     }
-    .brand h1 { margin: 0; font-size: 1.35rem; letter-spacing: 0.5px; }
+    .brand h1 { margin: 0; font-size: 1.35rem; }
     .brand p { margin: 0; font-size: 0.85rem; opacity: 0.92; }
-    .status-badge {
-      background: #10b981;
-      color: #064e3b;
-      padding: 6px 14px; border-radius: 20px; font-size: 0.84rem;
-      font-weight: 700;
-    }
-
+    .status-badge { background: #10b981; color: #064e3b; padding: 6px 14px; border-radius: 20px; font-size: 0.84rem; font-weight: 700; }
     .pdf-print-header { display: none; }
-
     .container { max-width: 1180px; margin: 24px auto; padding: 0 16px; }
-    .card {
-      background: var(--card);
-      border-radius: 10px;
-      padding: 20px;
-      margin-bottom: 20px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-      border: 1px solid #e5e7eb;
-    }
+    .card { background: var(--card); border-radius: 10px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border: 1px solid #e5e7eb; }
     h2, h3, h4 { margin-top: 0; color: var(--emerald-dark); }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 16px;
-      margin-bottom: 16px;
-    }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 16px; }
     .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
     label { font-weight: 600; font-size: 0.9rem; color: #374151; }
-    input, select {
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 0.95rem;
-      width: 100%;
-    }
-    input:focus, select:focus { outline: 2px solid var(--emerald); border-color: transparent; }
-
+    input, select { padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem; width: 100%; }
     .btn-group { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
-    button {
-      padding: 10px 16px;
-      border: none;
-      border-radius: 6px;
-      font-weight: 600;
-      cursor: pointer;
-      font-size: 0.92rem;
-    }
-    button:active { opacity: 0.85; }
+    button { padding: 10px 16px; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.92rem; }
     .btn-primary { background: var(--emerald); color: #fff; }
     .btn-gold { background: var(--gold); color: #fff; }
     .btn-secondary { background: #e5e7eb; color: #1f2937; }
     .btn-danger { background: var(--danger); color: #fff; }
     .btn-sm { padding: 6px 10px; font-size: 0.82rem; }
-
     .auth-box { max-width: 540px; margin: 30px auto; }
-    .auth-logo-header {
-      display: flex; flex-direction: column; align-items: center; text-align: center;
-      margin-bottom: 18px;
-    }
-    .auth-logo-header img {
-      width: 72px; height: 72px; object-fit: contain;
-      border-radius: 14px; border: 2px solid var(--gold);
-      padding: 4px; background: #fff; margin-bottom: 10px;
-    }
+    .auth-logo-header { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 18px; }
+    .auth-logo-header img { width: 72px; height: 72px; object-fit: contain; border-radius: 14px; border: 2px solid var(--gold); padding: 4px; background: #fff; margin-bottom: 10px; }
     .auth-tabs { display: flex; gap: 10px; margin-bottom: 20px; border-bottom: 2px solid #e5e7eb; padding-bottom: 10px; }
     .auth-tabs button { flex: 1; }
-    .demo-info {
-      background: var(--gold-light);
-      border-left: 4px solid var(--gold);
-      padding: 10px 14px;
-      border-radius: 6px;
-      font-size: 0.88rem;
-      margin-bottom: 16px;
-    }
-
-    .stock-alert-banner {
-      background: #fef2f2;
-      border: 1px solid #fca5a5;
-      border-left: 5px solid var(--danger);
-      color: #991b1b;
-      padding: 12px 16px;
-      border-radius: 8px;
-      margin-bottom: 18px;
-      font-size: 0.92rem;
-    }
-    .stock-alert-banner strong { display: block; margin-bottom: 4px; font-size: 0.98rem; }
-
-    .session-bar {
-      background: var(--emerald-light);
-      border: 1px solid #a7f3d0;
-      padding: 12px 16px;
-      border-radius: 8px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    .nav-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 20px;
-    }
-    .nav-tabs button.active {
-      background: var(--emerald-dark);
-      color: #fff;
-      border-bottom: 3px solid var(--gold);
-    }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 16px;
-      margin-bottom: 20px;
-    }
-    .kpi-card {
-      background: var(--emerald-light);
-      border-left: 4px solid var(--emerald);
-      padding: 14px;
-      border-radius: 8px;
-    }
+    .demo-info { background: var(--gold-light); border-left: 4px solid var(--gold); padding: 10px 14px; border-radius: 6px; font-size: 0.88rem; margin-bottom: 16px; }
+    .stock-alert-banner { background: #fef2f2; border: 1px solid #fca5a5; border-left: 5px solid var(--danger); color: #991b1b; padding: 12px 16px; border-radius: 8px; margin-bottom: 18px; font-size: 0.92rem; }
+    .session-bar { background: var(--emerald-light); border: 1px solid #a7f3d0; padding: 12px 16px; border-radius: 8px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .nav-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .nav-tabs button.active { background: var(--emerald-dark); color: #fff; border-bottom: 3px solid var(--gold); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 20px; }
+    .kpi-card { background: var(--emerald-light); border-left: 4px solid var(--emerald); padding: 14px; border-radius: 8px; }
     .kpi-card span { font-size: 0.85rem; color: #4b5563; display: block; }
     .kpi-card strong { font-size: 1.35rem; color: var(--emerald-dark); }
     .kpi-card small { display: block; font-size: 0.78rem; color: #6b7280; margin-top: 4px; }
-
-    .filter-bar {
-      background: #f9fafb;
-      border: 1px solid #e5e7eb;
-      border-left: 4px solid var(--emerald);
-      padding: 14px 16px;
-      border-radius: 8px;
-      margin: 18px 0;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      gap: 14px;
-    }
+    .filter-bar { background: #f9fafb; border: 1px solid #e5e7eb; border-left: 4px solid var(--emerald); padding: 14px 16px; border-radius: 8px; margin: 18px 0; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px; }
     .filter-bar .form-group { margin-bottom: 0; min-width: 170px; }
-
     .table-wrap { overflow-x: auto; margin-bottom: 24px; }
     table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.92rem; }
     th, td { padding: 10px 12px; border-bottom: 1px solid #e5e7eb; text-align: left; }
     th { background: #f9fafb; color: var(--emerald-dark); font-weight: 700; }
     .empty-msg { text-align: center; color: #6b7280; font-style: italic; padding: 18px; }
     .section-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
-    .sub-heading {
-      background: var(--emerald-light);
-      border-left: 4px solid var(--gold);
-      padding: 8px 14px;
-      margin: 24px 0 10px;
-      font-weight: 700;
-      color: var(--emerald-dark);
-      border-radius: 4px;
-    }
-    .total-banner {
-      background: var(--emerald-dark); color: #fff;
-      padding: 12px 16px; border-radius: 6px;
-      font-size: 1.1rem; font-weight: 700;
-      display: flex; justify-content: space-between; margin: 14px 0;
-    }
-    .loss-box {
-      background: #fef2f2;
-      border: 1px solid #fecaca;
-      border-left: 4px solid var(--danger);
-      padding: 16px;
-      border-radius: 8px;
-      margin-bottom: 22px;
-    }
+    .sub-heading { background: var(--emerald-light); border-left: 4px solid var(--gold); padding: 8px 14px; margin: 24px 0 10px; font-weight: 700; color: var(--emerald-dark); border-radius: 4px; }
+    .total-banner { background: var(--emerald-dark); color: #fff; padding: 12px 16px; border-radius: 6px; font-size: 1.1rem; font-weight: 700; display: flex; justify-content: space-between; margin: 14px 0; }
+    .loss-box { background: #fef2f2; border: 1px solid #fecaca; border-left: 4px solid var(--danger); padding: 16px; border-radius: 8px; margin-bottom: 22px; }
     .badge-actif { background: #d1fae5; color: #065f46; padding: 3px 8px; border-radius: 12px; font-weight: 600; font-size: 0.8rem; }
     .badge-faible { background: #fef3c7; color: #92400e; padding: 3px 8px; border-radius: 12px; font-weight: 700; font-size: 0.8rem; }
     .badge-bloque { background: #fee2e2; color: #991b1b; padding: 3px 8px; border-radius: 12px; font-weight: 700; font-size: 0.8rem; }
     .row-low-stock { background-color: #fffbeb; }
     .row-out-stock { background-color: #fef2f2; }
-
     @media print {
-      body { background: #ffffff; }
-      header.app-header, .session-bar, .nav-tabs, button, .no-print, .stock-alert-banner, .demo-info {
-        display: none !important;
-      }
+      body { background: #fff; }
+      header.app-header, .session-bar, .nav-tabs, button, .no-print, .stock-alert-banner, .demo-info { display: none !important; }
       .container { max-width: 100%; margin: 0; padding: 0; }
       .card { box-shadow: none; border: none; padding: 0; }
-
-      .pdf-print-header {
-        display: flex !important;
-        justify-content: space-between;
-        align-items: center;
-        border-bottom: 3px solid var(--emerald-dark);
-        padding-bottom: 12px;
-        margin-bottom: 18px;
-      }
+      .pdf-print-header { display: flex !important; justify-content: space-between; align-items: center; border-bottom: 3px solid var(--emerald-dark); padding-bottom: 12px; margin-bottom: 18px; }
       .pdf-print-left { display: flex; align-items: center; gap: 14px; }
-      .pdf-print-left img {
-        width: 60px; height: 60px; object-fit: contain;
-        border: 1px solid var(--gold); border-radius: 8px; padding: 2px;
-      }
+      .pdf-print-left img { width: 60px; height: 60px; object-fit: contain; border: 1px solid var(--gold); border-radius: 8px; padding: 2px; }
       .pdf-print-left h2 { margin: 0; font-size: 1.35rem; color: var(--emerald-dark); }
       .pdf-print-left p { margin: 2px 0 0; font-size: 0.85rem; color: #4b5563; }
       .pdf-print-right { text-align: right; font-size: 0.85rem; color: #374151; }
-      .total-banner {
-        background: #ecfdf5 !important;
-        color: #064e3b !important;
-        border: 2px solid #064e3b;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-      th {
-        background: #f3f4f6 !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
     }
   </style>
 </head>
@@ -281,12 +115,10 @@
       <p>Gestion Commerciale & Caisse</p>
     </div>
   </div>
-  <div class="status-badge" id="network-status">Chargement...</div>
+  <div class="status-badge" id="network-status">Initialisation...</div>
 </header>
 
 <div class="container">
-
-  <!-- ==================== ÉCRAN D'AUTHENTIFICATION ==================== -->
   <div id="auth-screen" class="card auth-box">
     <div class="auth-logo-header">
       <img src="logo-metaa.png" alt="Logo META'A" onerror="this.style.display='none';">
@@ -298,18 +130,15 @@
       <button type="button" id="tab-register-btn" class="btn-secondary" onclick="switchAuthTab('register')">Créer un compte mail</button>
     </div>
 
-    <!-- Formulaire Connexion -->
     <div id="login-form">
       <div class="demo-info">
         Compte démo : <strong>metaa.gestion@gmail.com</strong><br>
         PINs : Caissière <strong>1111</strong> | Superviseur <strong>2222</strong> | Propriétaire <strong>2410</strong>
       </div>
-
       <div class="form-group">
         <label for="login-email">Adresse Email du compte établissement (ou Identifiant Super-Admin)</label>
-        <input type="text" id="login-email" value="metaa.gestion@gmail.com" placeholder="ex: metaa.gestion@gmail.com">
+        <input type="text" id="login-email" value="metaa.gestion@gmail.com">
       </div>
-
       <div class="form-group">
         <label for="login-role">Profil connecté sur ce compte</label>
         <select id="login-role">
@@ -319,51 +148,33 @@
           <option value="superadmin">Super-Admin (Gestion totale plateforme)</option>
         </select>
       </div>
-
       <div class="form-group">
         <label for="login-pin">Code PIN ou mot de passe du profil sélectionné</label>
         <input type="password" id="login-pin" placeholder="Entrez votre PIN (ex: 2410)">
       </div>
-
       <button type="button" id="login-submit-btn" class="btn-primary" style="width:100%;" onclick="handleLogin()">Ouvrir la session META'A</button>
     </div>
 
-    <!-- Formulaire Création de compte -->
     <div id="register-form" class="hidden">
       <div class="form-group">
         <label for="reg-shop">Nom de l'établissement / Boutique</label>
         <input type="text" id="reg-shop" placeholder="Ex: Boutique META'A">
       </div>
-
       <div class="form-group">
-        <label for="reg-email">Adresse Email principale du compte (partagée par l'équipe)</label>
+        <label for="reg-email">Adresse Email principale du compte</label>
         <input type="email" id="reg-email" placeholder="etablissement@gmail.com">
       </div>
-
-      <p style="font-weight:600; margin: 12px 0 8px;">Définir les 3 Codes PIN d'accès sur ce même compte mail :</p>
+      <p style="font-weight:600; margin: 12px 0 8px;">Définir les 3 Codes PIN d'accès :</p>
       <div class="form-grid">
-        <div class="form-group">
-          <label for="reg-pin-caissiere">PIN Caissière / Gérant</label>
-          <input type="text" id="reg-pin-caissiere" value="1111">
-        </div>
-        <div class="form-group">
-          <label for="reg-pin-superviseur">PIN Superviseur</label>
-          <input type="text" id="reg-pin-superviseur" value="2222">
-        </div>
-        <div class="form-group">
-          <label for="reg-pin-proprietaire">PIN Propriétaire</label>
-          <input type="text" id="reg-pin-proprietaire" value="2410">
-        </div>
+        <div class="form-group"><label>PIN Caissière</label><input type="text" id="reg-pin-caissiere" value="1111"></div>
+        <div class="form-group"><label>PIN Superviseur</label><input type="text" id="reg-pin-superviseur" value="2222"></div>
+        <div class="form-group"><label>PIN Propriétaire</label><input type="text" id="reg-pin-proprietaire" value="2410"></div>
       </div>
-
       <button type="button" class="btn-gold" style="width:100%;" onclick="handleRegister()">Créer le compte mail et activer les 3 accès</button>
     </div>
   </div>
 
-  <!-- ==================== APPLICATION CONNECTÉE ==================== -->
   <div id="app-screen" class="hidden">
-
-    <!-- EN-TÊTE OFFICIEL POUR FICHES PDF -->
     <div class="pdf-print-header">
       <div class="pdf-print-left">
         <img src="logo-metaa.png" alt="Logo META'A" onerror="this.style.display='none';">
@@ -379,12 +190,9 @@
       </div>
     </div>
 
-    <!-- Barre de session -->
     <div class="session-bar">
-      <div>
-        <strong id="session-shop-name">META'A</strong> — Profil : <span id="session-role-label" style="font-weight:700; color:var(--emerald-dark);"></span>
-      </div>
-      <div class="btn-group" style="margin-top:0;" id="quick-switch-group">
+      <div><strong id="session-shop-name">META'A</strong> — Profil : <span id="session-role-label" style="font-weight:700; color:var(--emerald-dark);"></span></div>
+      <div class="btn-group" style="margin-top:0;">
         <button type="button" class="btn-secondary btn-sm" onclick="quickSwitchRole('caissiere')">Basculer : Caissière</button>
         <button type="button" class="btn-secondary btn-sm" onclick="quickSwitchRole('superviseur')">Basculer : Superviseur</button>
         <button type="button" class="btn-secondary btn-sm" onclick="quickSwitchRole('proprietaire')">Basculer : Propriétaire</button>
@@ -392,7 +200,6 @@
       </div>
     </div>
 
-    <!-- Menu principal -->
     <div class="nav-tabs" id="main-nav">
       <button type="button" class="btn-secondary active" data-tab="caisse" onclick="showSection('caisse', this)">Caisse & Facture</button>
       <button type="button" class="btn-secondary" data-tab="stock" id="nav-stock-btn" onclick="showSection('stock', this)">Stock</button>
@@ -403,1007 +210,171 @@
       <button type="button" class="btn-secondary hidden" data-tab="superadmin" id="nav-superadmin" onclick="showSection('superadmin', this)">Super-Admin</button>
     </div>
 
-    <!-- 1. SECTION CAISSE & FACTURE -->
+    <!-- 1. CAISSE -->
     <section id="sec-caisse" class="card app-section">
       <div class="section-header">
         <h4>Option Facture Multi-Produits (Payant ou En Dette)</h4>
         <button type="button" class="btn-secondary btn-sm" onclick="printPDF()">Imprimer / PDF</button>
       </div>
-
       <div id="caisse-low-stock-alert" class="stock-alert-banner hidden"></div>
-
       <div class="form-grid no-print">
-        <div class="form-group">
-          <label for="pos-product">Sélectionner un produit du stock</label>
-          <select id="pos-product" onchange="fillProductPrice()"></select>
-        </div>
-        <div class="form-group">
-          <label for="pos-price">Prix unitaire (FCFA)</label>
-          <input type="number" id="pos-price" min="0" placeholder="0">
-        </div>
-        <div class="form-group">
-          <label for="pos-qty">Quantité</label>
-          <input type="number" id="pos-qty" value="1" min="1">
-        </div>
+        <div class="form-group"><label>Sélectionner un produit du stock</label><select id="pos-product" onchange="fillProductPrice()"></select></div>
+        <div class="form-group"><label>Prix unitaire (FCFA)</label><input type="number" id="pos-price" min="0" placeholder="0"></div>
+        <div class="form-group"><label>Quantité</label><input type="number" id="pos-qty" value="1" min="1"></div>
       </div>
-
-      <div class="btn-group no-print" style="margin-bottom:16px;">
-        <button type="button" class="btn-primary" onclick="addToCart()">+ Ajouter à la facture</button>
-      </div>
-
+      <div class="btn-group no-print" style="margin-bottom:16px;"><button type="button" class="btn-primary" onclick="addToCart()">+ Ajouter à la facture</button></div>
       <div class="table-wrap">
         <table>
-          <thead>
-            <tr>
-              <th>Produit</th>
-              <th>Prix Unitaire</th>
-              <th>Quantité</th>
-              <th>Sous-total (FCFA)</th>
-              <th class="no-print">Action</th>
-            </tr>
-          </thead>
-          <tbody id="cart-tbody">
-            <tr><td colspan="5" class="empty-msg">Aucun produit ajouté à la facture en cours.</td></tr>
-          </tbody>
+          <thead><tr><th>Produit</th><th>Prix Unitaire</th><th>Quantité</th><th>Sous-total (FCFA)</th><th class="no-print">Action</th></tr></thead>
+          <tbody id="cart-tbody"><tr><td colspan="5" class="empty-msg">Aucun produit ajouté à la facture en cours.</td></tr></tbody>
         </table>
       </div>
-
-      <div class="total-banner">
-        <span>TOTAL GLOBAL FACTURE :</span>
-        <span id="cart-total">0 FCFA</span>
-      </div>
-
+      <div class="total-banner"><span>TOTAL GLOBAL FACTURE :</span><span id="cart-total">0 FCFA</span></div>
       <div class="form-grid no-print">
-        <div class="form-group">
-          <label for="pos-status">Statut de règlement de la facture</label>
-          <select id="pos-status" onchange="toggleDebtFields()">
-            <option value="paye">Facture Payante (Réglée immédiatement)</option>
-            <option value="dette">Facture En Dette (Envoyée dans Dettes)</option>
-          </select>
-        </div>
-        <div class="form-group" id="payment-mode-group">
-          <label for="pos-mode">Mode d'encaissement</label>
-          <select id="pos-mode">
-            <option value="Espèces">Espèces</option>
-            <option value="Airtel Money">Airtel Money</option>
-            <option value="Moov Money">Moov Money</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="pos-client">Nom du client (Obligatoire si En Dette)</label>
-          <input type="text" id="pos-client" placeholder="Nom du client">
-        </div>
+        <div class="form-group"><label>Statut de règlement</label><select id="pos-status" onchange="toggleDebtFields()"><option value="paye">Facture Payante (Réglée immédiatement)</option><option value="dette">Facture En Dette (Envoyée dans Dettes)</option></select></div>
+        <div class="form-group" id="payment-mode-group"><label>Mode d'encaissement</label><select id="pos-mode"><option value="Espèces">Espèces</option><option value="Airtel Money">Airtel Money</option><option value="Moov Money">Moov Money</option></select></div>
+        <div class="form-group"><label>Nom du client (Obligatoire si En Dette)</label><input type="text" id="pos-client" placeholder="Nom du client"></div>
       </div>
-
       <div class="btn-group no-print">
         <button type="button" class="btn-primary" onclick="validateInvoice()">Valider la Facture</button>
         <button type="button" class="btn-danger" onclick="clearCart()">Vider la facture</button>
       </div>
     </section>
 
-    <!-- 2. SECTION STOCK -->
+    <!-- 2. STOCK -->
     <section id="sec-stock" class="card app-section hidden">
       <div class="section-header">
         <h4>Gestion du Stock, Tarifs & Seuils d'Alerte (FCFA)</h4>
         <button type="button" class="btn-secondary btn-sm" onclick="printPDF()">PDF Stock</button>
       </div>
-
       <div id="stock-low-alert" class="stock-alert-banner hidden"></div>
-
       <div class="kpi-grid">
-        <div class="kpi-card">
-          <span>Chiffre d'affaires estimé en stock</span>
-          <strong id="stock-kpi-value">0 FCFA</strong>
-        </div>
-        <div class="kpi-card">
-          <span>Total unités disponibles</span>
-          <strong id="stock-kpi-units">0 articles</strong>
-        </div>
-        <div class="kpi-card">
-          <span>Références produits</span>
-          <strong id="stock-kpi-refs">0 produits</strong>
-        </div>
-        <div class="kpi-card" style="border-left-color: var(--danger); background: #fef2f2;">
-          <span>Alertes Stock Bas / Rupture</span>
-          <strong id="stock-kpi-alerts" style="color: var(--danger);">0 alerte</strong>
-        </div>
+        <div class="kpi-card"><span>Chiffre d'affaires estimé en stock</span><strong id="stock-kpi-value">0 FCFA</strong></div>
+        <div class="kpi-card"><span>Total unités disponibles</span><strong id="stock-kpi-units">0 articles</strong></div>
+        <div class="kpi-card"><span>Références produits</span><strong id="stock-kpi-refs">0 produits</strong></div>
+        <div class="kpi-card" style="border-left-color: var(--danger); background: #fef2f2;"><span>Alertes Stock Bas / Rupture</span><strong id="stock-kpi-alerts" style="color: var(--danger);">0 alerte</strong></div>
       </div>
-
-      <!-- Bloc Modification -->
       <div id="edit-product-box" class="card hidden" style="background: var(--gold-light); border-color: var(--gold);">
         <h4>Modifier le produit (Option Propriétaire)</h4>
         <input type="hidden" id="edit-prod-index">
         <div class="form-grid">
-          <div class="form-group">
-            <label for="edit-prod-name">Nom du produit</label>
-            <input type="text" id="edit-prod-name">
-          </div>
-          <div class="form-group">
-            <label for="edit-prod-price">Prix de vente (FCFA)</label>
-            <input type="number" id="edit-prod-price" min="0">
-          </div>
-          <div class="form-group">
-            <label for="edit-prod-qty">Quantité en stock</label>
-            <input type="number" id="edit-prod-qty" min="0">
-          </div>
-          <div class="form-group">
-            <label for="edit-prod-min">Seuil d'alerte (Stock min.)</label>
-            <input type="number" id="edit-prod-min" min="0">
-          </div>
+          <div class="form-group"><label>Nom du produit</label><input type="text" id="edit-prod-name"></div>
+          <div class="form-group"><label>Prix de vente (FCFA)</label><input type="number" id="edit-prod-price" min="0"></div>
+          <div class="form-group"><label>Quantité en stock</label><input type="number" id="edit-prod-qty" min="0"></div>
+          <div class="form-group"><label>Seuil d'alerte (Stock min.)</label><input type="number" id="edit-prod-min" min="0"></div>
         </div>
         <div class="btn-group">
           <button type="button" class="btn-primary" onclick="saveProductEdit()">Enregistrer la modification</button>
           <button type="button" class="btn-secondary" onclick="cancelProductEdit()">Annuler</button>
         </div>
       </div>
-
-      <div id="owner-stock-banner" class="demo-info hidden">
-        Mode <strong>Propriétaire</strong> actif : vous pouvez <strong>modifier</strong> ou <strong>supprimer</strong> n'importe quel produit et ajuster son <strong>seuil d'alerte</strong>.
-      </div>
-
-      <!-- Ajout nouveau produit -->
+      <div id="owner-stock-banner" class="demo-info hidden">Mode <strong>Propriétaire</strong> actif : vous pouvez <strong>modifier</strong> ou <strong>supprimer</strong> n'importe quel produit et ajuster son <strong>seuil d'alerte</strong>.</div>
       <div class="form-grid no-print">
-        <div class="form-group">
-          <label for="new-prod-name">Nom du produit</label>
-          <input type="text" id="new-prod-name" placeholder="Ex: Coca-Cola 33cl">
-        </div>
-        <div class="form-group">
-          <label for="new-prod-price">Prix de vente (FCFA)</label>
-          <input type="number" id="new-prod-price" min="0" placeholder="500">
-        </div>
-        <div class="form-group">
-          <label for="new-prod-qty">Quantité en stock</label>
-          <input type="number" id="new-prod-qty" min="0" placeholder="24">
-        </div>
-        <div class="form-group">
-          <label for="new-prod-min">Seuil d'alerte (Stock min.)</label>
-          <input type="number" id="new-prod-min" min="0" value="5" placeholder="5">
-        </div>
+        <div class="form-group"><label>Nom du produit</label><input type="text" id="new-prod-name" placeholder="Ex: Coca-Cola 33cl"></div>
+        <div class="form-group"><label>Prix de vente (FCFA)</label><input type="number" id="new-prod-price" min="0" placeholder="500"></div>
+        <div class="form-group"><label>Quantité en stock</label><input type="number" id="new-prod-qty" min="0" placeholder="24"></div>
+        <div class="form-group"><label>Seuil d'alerte (Stock min.)</label><input type="number" id="new-prod-min" min="0" value="5"></div>
       </div>
-      <div class="btn-group no-print" style="margin-bottom: 18px;">
-        <button type="button" class="btn-primary" onclick="addProduct()">Enregistrer au stock</button>
-      </div>
-
+      <div class="btn-group no-print" style="margin-bottom: 18px;"><button type="button" class="btn-primary" onclick="addProduct()">Enregistrer au stock</button></div>
       <div class="table-wrap">
         <table>
-          <thead>
-            <tr>
-              <th>Produit</th>
-              <th>Prix Vente</th>
-              <th>Stock Disponible</th>
-              <th>Seuil Min.</th>
-              <th>État / Alerte</th>
-              <th>Valeur Stock / CA Potentiel</th>
-              <th class="no-print" id="stock-action-col">Action (Propriétaire)</th>
-            </tr>
-          </thead>
+          <thead><tr><th>Produit</th><th>Prix Vente</th><th>Stock Disponible</th><th>Seuil Min.</th><th>État / Alerte</th><th>Valeur Stock</th><th class="no-print">Action</th></tr></thead>
           <tbody id="stock-tbody"></tbody>
-          <tfoot>
-            <tr style="font-weight:700; background:#f9fafb;">
-              <td colspan="2">TOTAL GÉNÉRAL EN STOCK (CHIFFRE D'AFFAIRES ESTIMÉ)</td>
-              <td id="stock-total-qty">0</td>
-              <td>-</td>
-              <td>-</td>
-              <td id="stock-total-val">0 FCFA</td>
-              <td class="no-print"></td>
-            </tr>
-          </tfoot>
+          <tfoot><tr style="font-weight:700; background:#f9fafb;"><td colspan="2">TOTAL GÉNÉRAL EN STOCK</td><td id="stock-total-qty">0</td><td>-</td><td>-</td><td id="stock-total-val">0 FCFA</td><td class="no-print"></td></tr></tfoot>
         </table>
       </div>
     </section>
 
-    <!-- 3. SECTION INVENTAIRE & PERTES -->
+    <!-- 3. INVENTAIRE & PERTES -->
     <section id="sec-inventaire" class="card app-section hidden">
       <div class="section-header">
         <h4>Inventaire Physique & Déclaration des Pertes</h4>
         <button type="button" class="btn-secondary btn-sm" onclick="printPDF()">PDF Inventaire</button>
       </div>
-
       <div class="loss-box no-print">
         <h4 style="color: var(--danger); margin-bottom: 8px;">Déclarer une Perte sur Produit (Déduit Stock & Ventes Nettes)</h4>
-        <p style="font-size: 0.88rem; margin-top: 0; color: #4b5563;">
-          Enregistrez ici toute bouteille cassée, produit périmé ou manquant : la quantité est retirée du stock et son montant est automatiquement déduit dans le Bilan.
-        </p>
         <div class="form-grid">
-          <div class="form-group">
-            <label for="loss-product">Produit concerné</label>
-            <select id="loss-product"></select>
-          </div>
-          <div class="form-group">
-            <label for="loss-qty">Quantité perdue</label>
-            <input type="number" id="loss-qty" min="1" value="1">
-          </div>
-          <div class="form-group">
-            <label for="loss-reason">Motif de la perte</label>
-            <select id="loss-reason">
-              <option value="Casse">Casse / Bouteille brisée</option>
-              <option value="Péremption">Péremption / Produit avarié</option>
-              <option value="Manquant inventaire">Manquant constaté à l'inventaire</option>
-              <option value="Autre">Autre perte</option>
-            </select>
-          </div>
+          <div class="form-group"><label>Produit concerné</label><select id="loss-product"></select></div>
+          <div class="form-group"><label>Quantité perdue</label><input type="number" id="loss-qty" min="1" value="1"></div>
+          <div class="form-group"><label>Motif</label><select id="loss-reason"><option value="Casse">Casse / Bouteille brisée</option><option value="Péremption">Péremption</option><option value="Manquant inventaire">Manquant inventaire</option><option value="Autre">Autre perte</option></select></div>
         </div>
         <button type="button" class="btn-danger" onclick="recordProductLoss()">Enregistrer la perte et déduire</button>
       </div>
-
       <div style="margin-bottom: 26px;">
-        <div class="section-header">
-          <h4 style="color: var(--danger); margin: 0;">Journal des Pertes Enregistrées</h4>
-          <strong style="color: var(--danger);" id="total-losses-val">Total Pertes : 0 FCFA</strong>
-        </div>
+        <div class="section-header"><h4 style="color: var(--danger); margin: 0;">Journal des Pertes Enregistrées</h4><strong style="color: var(--danger);" id="total-losses-val">Total Pertes : 0 FCFA</strong></div>
         <div class="table-wrap">
           <table>
-            <thead>
-              <tr>
-                <th>Date</th>
-                <th>Produit</th>
-                <th>Qté Perdue</th>
-                <th>Valeur Perte (FCFA)</th>
-                <th>Motif</th>
-                <th>Profil</th>
-                <th class="no-print">Action</th>
-              </tr>
-            </thead>
+            <thead><tr><th>Date</th><th>Produit</th><th>Qté Perdue</th><th>Valeur Perte</th><th>Motif</th><th>Profil</th><th class="no-print">Action</th></tr></thead>
             <tbody id="losses-tbody"></tbody>
           </table>
         </div>
       </div>
-
       <h4>Contrôle du Stock Physique & Écarts</h4>
-      <p>Saisissez le stock physique compté pour vérifier les écarts par rapport au stock théorique actuel.</p>
       <div class="table-wrap">
         <table>
-          <thead>
-            <tr>
-              <th>Produit</th>
-              <th>Stock Théorique (après ventes & pertes)</th>
-              <th>Stock Physique Compté</th>
-              <th>Écart</th>
-            </tr>
-          </thead>
+          <thead><tr><th>Produit</th><th>Stock Théorique</th><th>Stock Physique Compté</th><th>Écart</th></tr></thead>
           <tbody id="inventory-tbody"></tbody>
         </table>
       </div>
     </section>
 
-    <!-- 4. SECTION VENTES -->
+    <!-- 4. VENTES -->
     <section id="sec-ventes" class="card app-section hidden">
-      <div class="section-header">
-        <h4>Historique des Ventes & Factures</h4>
-        <button type="button" class="btn-secondary btn-sm" onclick="printPDF()">PDF Ventes</button>
-      </div>
+      <div class="section-header"><h4>Historique des Ventes & Factures</h4><button type="button" class="btn-secondary btn-sm" onclick="printPDF()">PDF Ventes</button></div>
       <div class="table-wrap">
         <table>
-          <thead>
-            <tr>
-              <th>Date</th>
-              <th>Réf. Facture</th>
-              <th>Client</th>
-              <th>Détail des Produits</th>
-              <th>Statut / Mode</th>
-              <th>Total (FCFA)</th>
-              <th>Profil</th>
-            </tr>
-          </thead>
+          <thead><tr><th>Date</th><th>Réf. Facture</th><th>Client</th><th>Détail des Produits</th><th>Statut / Mode</th><th>Total (FCFA)</th><th>Profil</th></tr></thead>
           <tbody id="sales-tbody"></tbody>
         </table>
       </div>
     </section>
 
-    <!-- 5. SECTION DETTES -->
+    <!-- 5. DETTES -->
     <section id="sec-dettes" class="card app-section hidden">
-      <div class="section-header">
-        <h4>Grande Rubrique Dettes (Factures à Crédit)</h4>
-        <button type="button" class="btn-secondary btn-sm" onclick="printPDF()">PDF Dettes</button>
-      </div>
-      <div class="kpi-grid">
-        <div class="kpi-card" style="border-left-color: var(--danger); background: #fef2f2;">
-          <span>Total des créances clients en cours</span>
-          <strong id="debts-total-kpi" style="color: var(--danger);">0 FCFA</strong>
-        </div>
-      </div>
+      <div class="section-header"><h4>Grande Rubrique Dettes (Factures à Crédit)</h4><button type="button" class="btn-secondary btn-sm" onclick="printPDF()">PDF Dettes</button></div>
+      <div class="kpi-grid"><div class="kpi-card" style="border-left-color: var(--danger); background: #fef2f2;"><span>Total des créances clients en cours</span><strong id="debts-total-kpi" style="color: var(--danger);">0 FCFA</strong></div></div>
       <div class="table-wrap">
         <table>
-          <thead>
-            <tr>
-              <th>Date</th>
-              <th>Réf.</th>
-              <th>Client</th>
-              <th>Articles Regroupés</th>
-              <th>Montant Initial</th>
-              <th>Reste à Payer</th>
-              <th class="no-print">Règlement</th>
-            </tr>
-          </thead>
+          <thead><tr><th>Date</th><th>Réf.</th><th>Client</th><th>Articles Regroupés</th><th>Montant Initial</th><th>Reste à Payer</th><th class="no-print">Règlement</th></tr></thead>
           <tbody id="debts-tbody"></tbody>
         </table>
       </div>
     </section>
 
-    <!-- 6. SECTION BILAN -->
+    <!-- 6. BILAN -->
     <section id="sec-bilan" class="card app-section hidden">
-      <div class="section-header">
-        <h4>Bilan Financier Net & Récapitulatif Périodique (Propriétaire)</h4>
-        <button type="button" class="btn-secondary btn-sm" onclick="printPDF()">PDF Bilan</button>
-      </div>
-
+      <div class="section-header"><h4>Bilan Financier Net & Récapitulatif Périodique</h4><button type="button" class="btn-secondary btn-sm" onclick="printPDF()">PDF Bilan</button></div>
       <div class="kpi-grid">
-        <div class="kpi-card">
-          <span>Total des Ventes (Brut Cumulé)</span>
-          <strong id="bilan-ca">0 FCFA</strong>
-          <small>Avant déduction des pertes</small>
-        </div>
-        <div class="kpi-card">
-          <span>Encaissements Bruts (Payés)</span>
-          <strong id="bilan-encaisse">0 FCFA</strong>
-          <small>Factures payées + dettes réglées</small>
-        </div>
-        <div class="kpi-card" style="border-left-color: var(--gold); background: var(--gold-light);">
-          <span>Dettes clients restantes</span>
-          <strong id="bilan-dettes" style="color: var(--gold);">0 FCFA</strong>
-          <small>Créances à recouvrer</small>
-        </div>
-        <div class="kpi-card" style="border-left-color: var(--danger); background: #fef2f2;">
-          <span>Total des Pertes (Inventaire)</span>
-          <strong id="bilan-pertes" style="color: var(--danger);">0 FCFA</strong>
-          <small>Déduit des ventes et encaissements</small>
-        </div>
+        <div class="kpi-card"><span>Total des Ventes (Brut Cumulé)</span><strong id="bilan-ca">0 FCFA</strong><small>Avant déduction des pertes</small></div>
+        <div class="kpi-card"><span>Encaissements Bruts (Payés)</span><strong id="bilan-encaisse">0 FCFA</strong><small>Factures payées + dettes réglées</small></div>
+        <div class="kpi-card" style="border-left-color: var(--gold); background: var(--gold-light);"><span>Dettes clients restantes</span><strong id="bilan-dettes" style="color: var(--gold);">0 FCFA</strong><small>Créances à recouvrer</small></div>
+        <div class="kpi-card" style="border-left-color: var(--danger); background: #fef2f2;"><span>Total des Pertes (Inventaire)</span><strong id="bilan-pertes" style="color: var(--danger);">0 FCFA</strong><small>Déduit des ventes et encaissements</small></div>
       </div>
-
       <div class="kpi-grid" style="margin-top: 10px;">
-        <div class="kpi-card" style="background: #d1fae5; border-left: 6px solid var(--emerald-dark);">
-          <span>TOTAL DES VENTES NET (Après pertes)</span>
-          <strong id="bilan-ca-net" style="font-size: 1.5rem;">0 FCFA</strong>
-          <small>Ventes Brutes − Pertes Inventaire</small>
-        </div>
-        <div class="kpi-card" style="background: #d1fae5; border-left: 6px solid var(--emerald-dark);">
-          <span>ENCAISSEMENTS NETS RÉELS (Caisse nette)</span>
-          <strong id="bilan-encaisse-net" style="font-size: 1.5rem;">0 FCFA</strong>
-          <small>Encaissements Bruts − Pertes Inventaire</small>
-        </div>
+        <div class="kpi-card" style="background: #d1fae5; border-left: 6px solid var(--emerald-dark);"><span>TOTAL DES VENTES NET (Après pertes)</span><strong id="bilan-ca-net" style="font-size: 1.5rem;">0 FCFA</strong></div>
+        <div class="kpi-card" style="background: #d1fae5; border-left: 6px solid var(--emerald-dark);"><span>ENCAISSEMENTS NETS RÉELS (Caisse nette)</span><strong id="bilan-encaisse-net" style="font-size: 1.5rem;">0 FCFA</strong></div>
       </div>
-
       <div class="filter-bar no-print">
-        <div class="form-group">
-          <label for="bilan-filter-month">Consulter le mois :</label>
-          <select id="bilan-filter-month" onchange="updateBilanPeriodView()"></select>
-        </div>
-        <div class="form-group">
-          <label for="bilan-filter-year">Année :</label>
-          <select id="bilan-filter-year" onchange="updateBilanPeriodView()"></select>
-        </div>
+        <div class="form-group"><label>Consulter le mois :</label><select id="bilan-filter-month" onchange="updateBilanPeriodView()"></select></div>
+        <div class="form-group"><label>Année :</label><select id="bilan-filter-year" onchange="updateBilanPeriodView()"></select></div>
         <button type="button" class="btn-primary btn-sm" onclick="resetBilanPeriodToCurrent()">Mois actuel</button>
       </div>
-
       <div class="sub-heading" id="bilan-daily-title">1. Récapitulatif des Ventes par Jour</div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Date</th>
-              <th>Nb Factures</th>
-              <th>Ventes Payées</th>
-              <th>Ventes en Dette</th>
-              <th>Ventes Brutes</th>
-              <th>Pertes Déduites</th>
-              <th>Ventes Nettes (FCFA)</th>
-            </tr>
-          </thead>
-          <tbody id="bilan-daily-tbody"></tbody>
-        </table>
-      </div>
-
+      <div class="table-wrap"><table><thead><tr><th>Date</th><th>Nb Factures</th><th>Ventes Payées</th><th>Ventes en Dette</th><th>Ventes Brutes</th><th>Pertes Déduites</th><th>Ventes Nettes (FCFA)</th></tr></thead><tbody id="bilan-daily-tbody"></tbody></table></div>
       <div class="sub-heading" id="bilan-weekly-title">2. Récapitulatif des Ventes par Semaine</div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Semaine</th>
-              <th>Période du mois</th>
-              <th>Nb Factures</th>
-              <th>Ventes Brutes</th>
-              <th>Pertes Déduites</th>
-              <th>Ventes Nettes (FCFA)</th>
-            </tr>
-          </thead>
-          <tbody id="bilan-weekly-tbody"></tbody>
-        </table>
-      </div>
-
+      <div class="table-wrap"><table><thead><tr><th>Semaine</th><th>Période du mois</th><th>Nb Factures</th><th>Ventes Brutes</th><th>Pertes Déduites</th><th>Ventes Nettes (FCFA)</th></tr></thead><tbody id="bilan-weekly-tbody"></tbody></table></div>
       <div class="sub-heading" id="bilan-monthly-title">3. Récapitulatif des Ventes par Mois</div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Mois</th>
-              <th>Nb Factures</th>
-              <th>Ventes Brutes</th>
-              <th>Pertes Déduites</th>
-              <th>Ventes Nettes (FCFA)</th>
-            </tr>
-          </thead>
-          <tbody id="bilan-monthly-tbody"></tbody>
-        </table>
-      </div>
+      <div class="table-wrap"><table><thead><tr><th>Mois</th><th>Nb Factures</th><th>Ventes Brutes</th><th>Pertes Déduites</th><th>Ventes Nettes (FCFA)</th></tr></thead><tbody id="bilan-monthly-tbody"></tbody></table></div>
     </section>
 
-    <!-- 7. SECTION SUPER-ADMIN -->
+    <!-- 7. SUPER-ADMIN -->
     <section id="sec-superadmin" class="card app-section hidden">
-      <div class="section-header">
-        <h4>Panneau Super-Admin — MEGNEXAVIER</h4>
-        <button type="button" class="btn-gold btn-sm" onclick="exportBackupJSON()">Sauvegarde JSON</button>
-      </div>
-      <p>Gestion centralisée de tous les comptes emails créés, des codes PIN et du statut d'accès.</p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Établissement</th>
-              <th>Compte Email</th>
-              <th>PIN Caissière</th>
-              <th>PIN Superviseur</th>
-              <th>PIN Propriétaire</th>
-              <th>Statut</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody id="superadmin-tbody"></tbody>
-        </table>
-      </div>
+      <div class="section-header"><h4>Panneau Super-Admin — MEGNEXAVIER</h4><button type="button" class="btn-gold btn-sm" onclick="exportBackupJSON()">Sauvegarde JSON</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Établissement</th><th>Compte Email</th><th>PIN Caissière</th><th>PIN Superviseur</th><th>PIN Propriétaire</th><th>Statut</th><th>Actions</th></tr></thead><tbody id="superadmin-tbody"></tbody></table></div>
     </section>
-
   </div>
 </div>
 
-<script>
-  const SUPERADMIN_ID = "MEGNEXAVIER";
-  const SUPERADMIN_PASS = "deputedepute";
-  const STORAGE_KEY = "metaa_gestion_db_v7";
-
-  const MONTH_NAMES = [
-    "Janvier", "Février", "Mars", "Avril", "Mai", "Juin",
-    "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"
-  ];
-
-  let db = null;
-  try {
-    db = JSON.parse(localStorage.getItem(STORAGE_KEY));
-  } catch (e) {
-    db = null;
-  }
-
-  if (!db || !db.accounts) {
-    db = {
-      accounts: {
-        "metaa.gestion@gmail.com": {
-          shop: "META'A Démo",
-          email: "metaa.gestion@gmail.com",
-          pins: { caissiere: "1111", superviseur: "2222", proprietaire: "2410" },
-          status: "actif",
-          stock: [],
-          sales: [],
-          debts: [],
-          losses: []
-        }
-      }
-    };
-  }
-
-  let currentSession = null;
-  let cart = [];
-
-  function saveDB() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
-  }
-
-  function normalizeAccount(data, email) {
-    const acc = Object.assign({
-      shop: "META'A",
-      email: email,
-      pins: { caissiere: "1111", superviseur: "2222", proprietaire: "2410" },
-      status: "actif",
-      stock: [],
-      sales: [],
-      debts: [],
-      losses: []
-    }, data);
-    if (!Array.isArray(acc.stock)) acc.stock = [];
-    if (!Array.isArray(acc.sales)) acc.sales = [];
-    if (!Array.isArray(acc.debts)) acc.debts = [];
-    if (!Array.isArray(acc.losses)) acc.losses = [];
-    acc.stock.forEach(function(p) {
-      if (typeof p.minStock === "undefined") p.minStock = 5;
-    });
-    return acc;
-  }
-
-  function formatFCFA(val) {
-    return Number(val || 0).toLocaleString("fr-FR") + " FCFA";
-  }
-
-  function parseDateFR(dateStr, isoStr) {
-    if (isoStr) {
-      const d = new Date(isoStr);
-      if (!isNaN(d.getTime())) return d;
-    }
-    if (dateStr && dateStr.indexOf("/") !== -1) {
-      const parts = dateStr.split("/");
-      if (parts.length === 3) {
-        return new Date(parseInt(parts[2], 10), parseInt(parts[1], 10) - 1, parseInt(parts[0], 10));
-      }
-    }
-    return new Date();
-  }
-
-  function printPDF() {
-    const account = getActiveAccount();
-    document.getElementById("pdf-shop-name").textContent = currentSession.isSuperAdmin ? "META'A — Administration Globale" : account.shop;
-    document.getElementById("pdf-print-date").textContent = new Date().toLocaleString("fr-FR");
-    document.getElementById("pdf-print-role").textContent = currentSession.role.toUpperCase();
-    document.getElementById("pdf-print-email").textContent = currentSession.email;
-    window.print();
-  }
-
-  function initBilanSelectors() {
-    const monthSelect = document.getElementById("bilan-filter-month");
-    const yearSelect = document.getElementById("bilan-filter-year");
-    const now = new Date();
-    const curMonth = now.getMonth();
-    const curYear = now.getFullYear();
-
-    monthSelect.innerHTML = MONTH_NAMES.map(function(name, idx) {
-      return '<option value="' + idx + '"' + (idx === curMonth ? ' selected' : '') + '>' + name + '</option>';
-    }).join("");
-
-    let yearsHTML = "";
-    for (let y = 2024; y <= curYear + 2; y++) {
-      yearsHTML += '<option value="' + y + '"' + (y === curYear ? ' selected' : '') + '>' + y + '</option>';
-    }
-    yearSelect.innerHTML = yearsHTML;
-  }
-
-  function resetBilanPeriodToCurrent() {
-    const now = new Date();
-    document.getElementById("bilan-filter-month").value = now.getMonth();
-    document.getElementById("bilan-filter-year").value = now.getFullYear();
-    updateBilanPeriodView();
-  }
-
-  function updateBilanPeriodView() {
-    if (!currentSession) return;
-    renderBilanPeriodTables(getActiveAccount());
-  }
-
-  function switchAuthTab(tab) {
-    const loginForm = document.getElementById("login-form");
-    const regForm = document.getElementById("register-form");
-    const btnLogin = document.getElementById("tab-login-btn");
-    const btnReg = document.getElementById("tab-register-btn");
-
-    if (tab === "login") {
-      loginForm.classList.remove("hidden");
-      regForm.classList.add("hidden");
-      btnLogin.className = "btn-primary";
-      btnReg.className = "btn-secondary";
-    } else {
-      loginForm.classList.add("hidden");
-      regForm.classList.remove("hidden");
-      btnLogin.className = "btn-secondary";
-      btnReg.className = "btn-primary";
-    }
-  }
-
-  function handleRegister() {
-    const shop = document.getElementById("reg-shop").value.trim();
-    const email = document.getElementById("reg-email").value.trim().toLowerCase();
-    const p1 = document.getElementById("reg-pin-caissiere").value.trim();
-    const p2 = document.getElementById("reg-pin-superviseur").value.trim();
-    const p3 = document.getElementById("reg-pin-proprietaire").value.trim();
-
-    if (!shop || !email || !p1 || !p2 || !p3) {
-      alert("Veuillez remplir tous les champs.");
-      return;
-    }
-    if (db.accounts[email]) {
-      alert("Ce compte email existe déjà.");
-      return;
-    }
-
-    db.accounts[email] = {
-      shop: shop,
-      email: email,
-      pins: { caissiere: p1, superviseur: p2, proprietaire: p3 },
-      status: "actif",
-      stock: [],
-      sales: [],
-      debts: [],
-      losses: []
-    };
-    saveDB();
-
-    alert("Compte créé avec succès ! Vous pouvez maintenant vous connecter.");
-    document.getElementById("login-email").value = email;
-    switchAuthTab("login");
-  }
-
-  function handleLogin() {
-    const identifier = document.getElementById("login-email").value.trim();
-    const role = document.getElementById("login-role").value;
-    const pin = document.getElementById("login-pin").value.trim();
-
-    if (!identifier || !pin) {
-      alert("Veuillez renseigner l'adresse email et le code PIN.");
-      return;
-    }
-
-    if (role === "superadmin") {
-      if (identifier.toUpperCase() === SUPERADMIN_ID && pin === SUPERADMIN_PASS) {
-        currentSession = { email: "metaa.gestion@gmail.com", role: "superadmin", isSuperAdmin: true };
-        openApp();
-      } else {
-        alert("Identifiant ou mot de passe Super-Admin incorrect.");
-      }
-      return;
-    }
-
-    const email = identifier.toLowerCase();
-    const account = db.accounts[email];
-    if (!account) {
-      alert("Aucun établissement trouvé avec cette adresse email (" + email + ").");
-      return;
-    }
-    if (account.status === "bloque") {
-      alert("Accès suspendu pour cet établissement. Contactez l'administrateur.");
-      return;
-    }
-    if (account.pins[role] !== pin) {
-      alert("Code PIN incorrect pour le profil sélectionné.");
-      return;
-    }
-
-    currentSession = { email: email, role: role, isSuperAdmin: false };
-    openApp();
-  }
-
-  function quickSwitchRole(targetRole) {
-    if (!currentSession || currentSession.isSuperAdmin) return;
-    const account = db.accounts[currentSession.email];
-    const enteredPin = prompt("Entrez le code PIN pour passer en mode " + targetRole.toUpperCase() + " :");
-    if (enteredPin === null) return;
-    if (account.pins[targetRole] === enteredPin.trim()) {
-      currentSession.role = targetRole;
-      applyPermissions();
-      refreshAllUI();
-    } else {
-      alert("Code PIN incorrect.");
-    }
-  }
-
-  function logout() {
-    currentSession = null;
-    cart = [];
-    document.getElementById("login-pin").value = "";
-    document.getElementById("app-screen").classList.add("hidden");
-    document.getElementById("auth-screen").classList.remove("hidden");
-  }
-
-  function openApp() {
-    document.getElementById("auth-screen").classList.add("hidden");
-    document.getElementById("app-screen").classList.remove("hidden");
-    initBilanSelectors();
-    applyPermissions();
-    refreshAllUI();
-  }
-
-  function applyPermissions() {
-    const role = currentSession.role;
-    const account = getActiveAccount();
-    document.getElementById("session-shop-name").textContent = currentSession.isSuperAdmin ? "ADMINISTRATION GLOBALE" : account.shop;
-    document.getElementById("session-role-label").textContent = role.toUpperCase();
-
-    const navButtons = document.querySelectorAll("#main-nav button");
-    navButtons.forEach(function(btn) {
-      const tab = btn.dataset.tab;
-      btn.classList.remove("hidden");
-      if (role === "caissiere" && ["stock", "inventaire", "bilan", "superadmin"].indexOf(tab) !== -1) {
-        btn.classList.add("hidden");
-      } else if (role === "superviseur" && ["bilan", "superadmin"].indexOf(tab) !== -1) {
-        btn.classList.add("hidden");
-      } else if (role === "proprietaire" && tab === "superadmin") {
-        btn.classList.add("hidden");
-      }
-    });
-
-    const ownerBanner = document.getElementById("owner-stock-banner");
-    if (role === "proprietaire" || role === "superadmin") {
-      ownerBanner.classList.remove("hidden");
-    } else {
-      ownerBanner.classList.add("hidden");
-    }
-
-    const firstVisibleTab = currentSession.isSuperAdmin
-      ? document.getElementById("nav-superadmin")
-      : document.querySelector("#main-nav button:not(.hidden)");
-    if (firstVisibleTab) showSection(firstVisibleTab.dataset.tab, firstVisibleTab);
-  }
-
-  function showSection(sectionName, btnElement) {
-    document.querySelectorAll(".app-section").forEach(function(sec) {
-      sec.classList.add("hidden");
-    });
-    document.getElementById("sec-" + sectionName).classList.remove("hidden");
-    document.querySelectorAll("#main-nav button").forEach(function(b) {
-      b.classList.remove("active");
-    });
-    if (btnElement) btnElement.classList.add("active");
-  }
-
-  function getActiveAccount() {
-    if (!db.accounts[currentSession.email]) {
-      db.accounts[currentSession.email] = normalizeAccount({}, currentSession.email);
-    }
-    db.accounts[currentSession.email] = normalizeAccount(db.accounts[currentSession.email], currentSession.email);
-    return db.accounts[currentSession.email];
-  }
-
-  function addProduct() {
-    const name = document.getElementById("new-prod-name").value.trim();
-    const price = parseFloat(document.getElementById("new-prod-price").value);
-    const qty = parseInt(document.getElementById("new-prod-qty").value, 10);
-    const minStockInput = parseInt(document.getElementById("new-prod-min").value, 10);
-    const minStock = isNaN(minStockInput) || minStockInput < 0 ? 5 : minStockInput;
-
-    if (!name || isNaN(price) || price < 0 || isNaN(qty) || qty < 0) {
-      alert("Veuillez remplir correctement le nom, le prix et la quantité.");
-      return;
-    }
-
-    const acc = getActiveAccount();
-    acc.stock.push({ name: name, price: price, qty: qty, minStock: minStock });
-    saveDB();
-
-    document.getElementById("new-prod-name").value = "";
-    document.getElementById("new-prod-price").value = "";
-    document.getElementById("new-prod-qty").value = "";
-    document.getElementById("new-prod-min").value = "5";
-    refreshAllUI();
-  }
-
-  function openEditProduct(index) {
-    const prod = getActiveAccount().stock[index];
-    document.getElementById("edit-prod-index").value = index;
-    document.getElementById("edit-prod-name").value = prod.name;
-    document.getElementById("edit-prod-price").value = prod.price;
-    document.getElementById("edit-prod-qty").value = prod.qty;
-    document.getElementById("edit-prod-min").value = typeof prod.minStock !== "undefined" ? prod.minStock : 5;
-    document.getElementById("edit-product-box").classList.remove("hidden");
-  }
-
-  function cancelProductEdit() {
-    document.getElementById("edit-product-box").classList.add("hidden");
-  }
-
-  function saveProductEdit() {
-    const index = parseInt(document.getElementById("edit-prod-index").value, 10);
-    const name = document.getElementById("edit-prod-name").value.trim();
-    const price = parseFloat(document.getElementById("edit-prod-price").value);
-    const qty = parseInt(document.getElementById("edit-prod-qty").value, 10);
-    const minStock = parseInt(document.getElementById("edit-prod-min").value, 10);
-
-    if (!name || isNaN(price) || isNaN(qty)) return;
-    const acc = getActiveAccount();
-    acc.stock[index] = {
-      name: name,
-      price: price,
-      qty: qty,
-      minStock: isNaN(minStock) || minStock < 0 ? 5 : minStock
-    };
-    saveDB();
-    cancelProductEdit();
-    refreshAllUI();
-  }
-
-  function deleteProduct(index) {
-    if (!confirm("Supprimer ce produit du stock ?")) return;
-    getActiveAccount().stock.splice(index, 1);
-    saveDB();
-    refreshAllUI();
-  }
-
-  function recordProductLoss() {
-    const idx = document.getElementById("loss-product").value;
-    const lossQty = parseInt(document.getElementById("loss-qty").value, 10);
-    const reason = document.getElementById("loss-reason").value;
-    const acc = getActiveAccount();
-
-    if (idx === "" || !acc.stock[idx]) {
-      alert("Veuillez sélectionner un produit du stock.");
-      return;
-    }
-    const prod = acc.stock[idx];
-    if (isNaN(lossQty) || lossQty < 1) {
-      alert("Veuillez saisir une quantité perdue valide (minimum 1).");
-      return;
-    }
-    if (lossQty > prod.qty) {
-      alert("La quantité perdue (" + lossQty + ") dépasse le stock disponible (" + prod.qty + ").");
-      return;
-    }
-
-    prod.qty -= lossQty;
-
-    const now = new Date();
-    const lossValue = prod.price * lossQty;
-    acc.losses.unshift({
-      date: now.toLocaleDateString("fr-FR"),
-      isoDate: now.toISOString(),
-      productName: prod.name,
-      qty: lossQty,
-      unitPrice: prod.price,
-      value: lossValue,
-      reason: reason,
-      profile: currentSession.role
-    });
-
-    saveDB();
-    document.getElementById("loss-qty").value = 1;
-    alert("Perte enregistrée : -" + lossQty + " " + prod.name + " (" + formatFCFA(lossValue) + ").");
-    refreshAllUI();
-  }
-
-  function cancelProductLoss(lossIndex) {
-    if (!confirm("Annuler cette perte et remettre la quantité en stock ?")) return;
-    const acc = getActiveAccount();
-    const loss = acc.losses[lossIndex];
-    const prod = acc.stock.find(function(p) { return p.name === loss.productName; });
-    if (prod) {
-      prod.qty += loss.qty;
-    }
-    acc.losses.splice(lossIndex, 1);
-    saveDB();
-    refreshAllUI();
-  }
-
-  function updateInvDiff(index, theoretical, physicalVal) {
-    const physical = Number(physicalVal) || 0;
-    const diff = physical - theoretical;
-    const cell = document.getElementById("inv-diff-" + index);
-    cell.textContent = diff > 0 ? "+" + diff : diff;
-    cell.style.color = diff === 0 ? "inherit" : "var(--danger)";
-    cell.style.fontWeight = diff === 0 ? "normal" : "700";
-  }
-
-  function fillProductPrice() {
-    const idx = document.getElementById("pos-product").value;
-    const acc = getActiveAccount();
-    if (idx !== "" && acc.stock[idx]) {
-      document.getElementById("pos-price").value = acc.stock[idx].price;
-    }
-  }
-
-  function toggleDebtFields() {
-    const status = document.getElementById("pos-status").value;
-    document.getElementById("payment-mode-group").style.display = status === "dette" ? "none" : "flex";
-  }
-
-  function addToCart() {
-    const idx = document.getElementById("pos-product").value;
-    const price = parseFloat(document.getElementById("pos-price").value);
-    const qty = parseInt(document.getElementById("pos-qty").value, 10);
-    const acc = getActiveAccount();
-
-    if (idx === "" || !acc.stock[idx]) {
-      alert("Sélectionnez un produit du stock.");
-      return;
-    }
-    const prod = acc.stock[idx];
-    if (isNaN(price) || price < 0 || isNaN(qty) || qty < 1) {
-      alert("Prix ou quantité invalide.");
-      return;
-    }
-    if (qty > prod.qty) {
-      alert("Stock insuffisant (" + prod.qty + " disponibles).");
-      return;
-    }
-
-    cart.push({ stockIndex: parseInt(idx, 10), name: prod.name, price: price, qty: qty, subtotal: price * qty });
-    document.getElementById("pos-qty").value = 1;
-    renderCart();
-  }
-
-  function removeFromCart(i) {
-    cart.splice(i, 1);
-    renderCart();
-  }
-
-  function clearCart() {
-    cart = [];
-    renderCart();
-  }
-
-  function renderCart() {
-    const tbody = document.getElementById("cart-tbody");
-    if (cart.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="5" class="empty-msg">Aucun produit ajouté à la facture en cours.</td></tr>';
-      document.getElementById("cart-total").textContent = "0 FCFA";
-      return;
-    }
-    let total = 0;
-    tbody.innerHTML = cart.map(function(item, i) {
-      total += item.subtotal;
-      return '<tr>' +
-        '<td>' + item.name + '</td>' +
-        '<td>' + formatFCFA(item.price) + '</td>' +
-        '<td>' + item.qty + '</td>' +
-        '<td>' + formatFCFA(item.subtotal) + '</td>' +
-        '<td class="no-print"><button type="button" class="btn-danger btn-sm" onclick="removeFromCart(' + i + ')">Retirer</button></td>' +
-      '</tr>';
-    }).join("");
-    document.getElementById("cart-total").textContent = formatFCFA(total);
-  }
-
-  function validateInvoice() {
-    if (cart.length === 0) {
-      alert("Ajoutez au moins un produit à la facture.");
-      return;
-    }
-    const status = document.getElementById("pos-status").value;
-    const mode = document.getElementById("pos-mode").value;
-    const client = document.getElementById("pos-client").value.trim() || "Client Comptoir";
-
-    if (status === "dette" && !document.getElementById("pos-client").value.trim()) {
-      alert("Le nom du client est obligatoire pour une facture en dette.");
-      return;
-    }
-
-    const acc = getActiveAccount();
-    let total = 0;
-    const details = cart.map(function(item) {
-      total += item.subtotal;
-      if (acc.stock[item.stockIndex]) {
-        acc.stock[item.stockIndex].qty = Math.max(0, acc.stock[item.stockIndex].qty - item.qty);
-      }
-      return item.name + " (x" + item.qty + ")";
-    }).join(", ");
-
-    const now = new Date();
-    const ref = "FAC-" + Date.now().toString().slice(-6);
-    const date = now.toLocaleDateString("fr-FR");
-
-    acc.sales.unshift({
-      date: date,
-      isoDate: now.toISOString(),
-      ref: ref,
-      client: client,
-      details: details,
-      statusText: status === "paye" ? "Payé (" + mode + ")" : "En Dette",
-      isPaid: status === "paye",
-      total: total,
-      profile: currentSession.role
-    });
-
-    if (status === "dette") {
-      acc.debts.unshift({
-        date: date,
-        ref: ref,
-        client: client,
-        details: details,
-        initial: total,
-        remaining: total
-      });
-    }
-
-    saveDB();
-    clearCart();
-    document.getElementById("pos-client").value = "";
-    alert("Facture " + ref + " enregistrée !");
-    refreshAllUI();
-  }
-
-  function settleDebt(index) {
-    const acc = getActiveAccount();
-    const debt = acc.debts[index];
-    const amount = parseFloat(prompt("Montant versé par " + debt.client + " (Reste : " + debt.remaining + " FCFA) :", debt.remaining));
-    if (isNaN(amount) || amount <= 0) return;
-
-    debt.remaining = Math.max(0, debt.remaining
+<script src="script.js"></script>
+</body>
+</html>
